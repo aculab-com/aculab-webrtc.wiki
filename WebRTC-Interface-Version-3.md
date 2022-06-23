@@ -16,16 +16,16 @@ The version 3 library is backwards compatible with the [version 2](https://www.a
 
 The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc-interface/version-3/application-developer-guide) describes how to write applications that use the WebRTC Interface.
 
-## API Classes
+# API Classes
 - [AculabCloudClient](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudclient)
 - AculabCloudCallOptions
 - AculabCloudCall
 - AculabCloudOutgoingCall
 - AculabCloudIncomingCall
 
-### AculabCloudClient
+## AculabCloudClient
 
-#### Constructor:
+### Constructor
 
 + AculabCloudClient.constructor(cloudId, webRtcAccessKey, clientId, logLevel)
 
@@ -39,15 +39,15 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
     This throws a string exception if any parameter is invalid.
 
-#### Functions:
+### Functions:
 
-+ ##### isSupported()
++ #### isSupported()
 
     **static boolean AculabCloudClient.isSupported()**
 
     Returns true if the browser supports the necessary functionality and false if not.
 
-+ ##### getCodecList(mediaType)
++ #### getCodecList(mediaType)
 
     **static array AculabCloudClient.getCodecList(mediaType)**
 
@@ -57,7 +57,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
     |---        |---          |
     | mediaType | Either "audio" or "video". |
 
-+ ##### callClient(clientId, token, options)
++ #### callClient(clientId, token, options)
 
     **AculabCloudOutgoingCall AculabCloudClient.callClient(clientId, token, options)**
 
@@ -75,7 +75,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
     - clientId contains disallowed characters
     - token format is invalid
 
-+ ##### callService(serviceName)
++ #### callService(serviceName)
 
     **AculabCloudOutgoingCall AculabCloudClient.callService(serviceName)**
 
@@ -90,13 +90,13 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
     - there are too many calls already in progress
     - serviceName contains disallowed characters 
 
-+ ##### makeOutgoing(serviceName)
++ #### makeOutgoing(serviceName)
 
     **AculabCloudOutgoingCall AculabCloudClient.makeOutgoing(serviceName)**
 
     Deprecated. An alias for callService() for backwards compatibility with version 2 API.
 
-+ ##### enableIncoming(token)
++ #### enableIncoming(token)
 
     **void AculabCloudClient.enableIncoming(token)**
 
@@ -108,7 +108,19 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
    This throws a string exception if the token format is invalid.
 
++ #### disableIncoming()
 
+    **void AculabCloudClient.disableIncoming()**
 
+    This function initiates the removal of this client as the destination for calls to the clientId specified in the constructor. The status of the registration is reported by the onIncomingState callback.
 
+### Properties:
+
++ AculabCloudClient.iceServers
+
+    Must be null or an array of RTCIceServer objects. This value can be changed at any time. Outgoing calls will use the value set when the call is made. Incoming calls will use the value set when the call is answered. If the value is null, an Aculab provided set of iceServers is used. Using an empty array will disable the Aculab provided iceServers.
+
++ AculabCloudClient.maxConcurrent
+
+    This is the number of concurrent calls this client is allowed to handle. The default is 1. This value must be 1 or greater. The upper limit is browser dependent.
 
