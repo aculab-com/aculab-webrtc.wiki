@@ -41,20 +41,23 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 ##### Functions:
 
-+ ###### static boolean AculabCloudClient.isSupported()
++ ###### isSupported()
 
+    **static boolean AculabCloudClient.isSupported()**  
     Returns true if the browser supports the necessary functionality and false if not.
 
-+ ###### static array AculabCloudClient.getCodecList(mediaType)
++ ###### getCodecList(mediaType)
 
+    **static array AculabCloudClient.getCodecList(mediaType)**  
     Returns an array of RTCRtpCodecCapability objects, if the browser supports the necessary functionality and an empty array if not. The list can be reordered to set a preferred codec and passed in an [AculabCloudCallOptions](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudCallOptions) object when placing or answering calls. (Note: removing items from the list is allowed but may cause inter-operability problems.)
 
     | Parameter | Description |
     |---        |---          |
     | mediaType | Either "audio" or "video". |
 
-+ ###### AculabCloudOutgoingCall AculabCloudClient.callClient(clientId, token, options)
++ ###### callClient(clientId, token, options)
 
+    **AculabCloudOutgoingCall AculabCloudClient.callClient(clientId, token, options)**  
     This initiates a call to the specified WebRTC Client instance. Call progress is reported by callbacks, these should be set on the object returned by this function.
 
     | Parameter | Description |
