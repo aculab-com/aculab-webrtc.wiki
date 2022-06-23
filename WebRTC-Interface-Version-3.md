@@ -17,7 +17,7 @@ The version 3 library is backwards compatible with the [version 2](https://www.a
 The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc-interface/version-3/application-developer-guide) describes how to write applications that use the WebRTC Interface.
 
 ### API Classes
-- AculabCloudClient
+- [AculabCloudClient](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudclient)
 - AculabCloudCallOptions
 - AculabCloudCall
 - AculabCloudOutgoingCall
