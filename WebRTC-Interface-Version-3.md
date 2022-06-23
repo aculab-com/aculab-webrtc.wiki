@@ -285,9 +285,9 @@ The base class for call objects. Instances derived from this object are returned
     | Property | Description       |
     |---       |---                |
     | call     | The call object that is reporting the event. |
-    | cause    | A boolean. If true, then the received audio is muted. If false, then the received audio is unmuted. |
+    | cause    | The reason the call disconnected. |
 
-    The object passed to the callback has the following properties:
+    The property cause will be one of the following strings:
 
     | Cause          | Description       |
     |---             |---                |
