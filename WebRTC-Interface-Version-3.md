@@ -43,12 +43,14 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 + ###### isSupported()
 
-    **static boolean AculabCloudClient.isSupported()**  
+    **static boolean AculabCloudClient.isSupported()**
+
     Returns true if the browser supports the necessary functionality and false if not.
 
 + ###### getCodecList(mediaType)
 
-    **static array AculabCloudClient.getCodecList(mediaType)**  
+    **static array AculabCloudClient.getCodecList(mediaType)**
+
     Returns an array of RTCRtpCodecCapability objects, if the browser supports the necessary functionality and an empty array if not. The list can be reordered to set a preferred codec and passed in an [AculabCloudCallOptions](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudCallOptions) object when placing or answering calls. (Note: removing items from the list is allowed but may cause inter-operability problems.)
 
     | Parameter | Description |
@@ -57,7 +59,8 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 + ###### callClient(clientId, token, options)
 
-    **AculabCloudOutgoingCall AculabCloudClient.callClient(clientId, token, options)**  
+    **AculabCloudOutgoingCall AculabCloudClient.callClient(clientId, token, options)**
+
     This initiates a call to the specified WebRTC Client instance. Call progress is reported by callbacks, these should be set on the object returned by this function.
 
     | Parameter | Description |
@@ -66,6 +69,26 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
     | token     | The token is an authenication token. These are generated using an[ Aculab Cloud web service](https://www.aculab.com/cloud/other-apis/web-services/webrtc-clients?target=service_action_tabs&tab-id=webrtc-generate-token). |
     | options   | When specified, an [AculabCloudOptions](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudCallOptions) object |
 
+    This throws a string exception if:
 
+    - the browser doesn't support calling the cloud
+    - there are too many calls already in progress
+    - clientId contains disallowed characters
+    - token format is invalid
 
++ ###### callService(serviceName)
+
+    **AculabCloudOutgoingCall AculabCloudClient.callService(serviceName)**
+
+    This initiates a call to the specified Aculab Cloud incoming service. Call progress is reported by callbacks, these should be set on the object returned by this function.
+
+    | Parameter   | Description |
+    |---          |---          |
+    | serviceName | The name of the Aculab Cloud incoming service that the call will be connected to. |
+
+    This throws a string exception if:
+
+    - the browser doesn't support calling the cloud
+    - there are too many calls already in progress
+    - serviceName contains disallowed characters 
 
