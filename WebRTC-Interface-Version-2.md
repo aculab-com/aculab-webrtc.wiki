@@ -17,10 +17,10 @@ The version 2 library also includes an implementation of the [version 1](https:/
 The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc-interface/previous-releases/version-2/application-developer-guide) describes how to write applications that use the WebRTC Interface.
 
 # API Classes
-- [AculabCloudClient]
-- [AculabCloudCall]
-- [AculabCloudOutgoingCall]
-- [AculabCloudIncomingCall]
+- [AculabCloudClient](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#aculabcloudclient)
+- [AculabCloudCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#aculabcloudcall)
+- [AculabCloudOutgoingCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#aculabcloudoutgoingcall)
+- [AculabCloudIncomingCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#aculabcloudincomingcall)
 
 ## AculabCloudClient
 
@@ -128,7 +128,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
     | Property        | Description |
     |---              |---          |
-    | call            | An [AculabCloudIncomingCall] object. |
+    | call            | An [AculabCloudIncomingCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#aculabcloudincomingcall) object. |
     | from            | The CallerID passed by the remote party. |
 
     The progress of the incoming call is reported by callbacks. These should be set on the passed call object before returning from the callback function.
