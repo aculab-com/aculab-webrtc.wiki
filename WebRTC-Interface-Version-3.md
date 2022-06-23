@@ -25,7 +25,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 #### AculabCloudClient
 
-AculabCloudClient Constructor:
+##### AculabCloudClient Constructor:
 
 + AculabCloudClient.constructor(cloudId, webRtcAccessKey, clientId, logLevel)
 
@@ -39,9 +39,9 @@ AculabCloudClient Constructor:
 
     This throws a string exception if any parameter is invalid.
 
-AculabCloudClient Functions:
+##### AculabCloudClient Functions:
 
-+ static boolean AculabCloudClient.isSupported()
++ ###### static boolean AculabCloudClient.isSupported()
 
     Returns true if the browser supports the necessary functionality and false if not.
 
