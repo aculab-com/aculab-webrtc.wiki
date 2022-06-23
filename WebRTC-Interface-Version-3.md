@@ -51,7 +51,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
     **static array AculabCloudClient.getCodecList(mediaType)**
 
-    Returns an array of RTCRtpCodecCapability objects, if the browser supports the necessary functionality and an empty array if not. The list can be reordered to set a preferred codec and passed in an [AculabCloudCallOptions](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudCallOptions) object when placing or answering calls. (Note: removing items from the list is allowed but may cause inter-operability problems.)
+    Returns an array of RTCRtpCodecCapability objects, if the browser supports the necessary functionality and an empty array if not. The list can be reordered to set a preferred codec and passed in an [AculabCloudCallOptions](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcalloptions) object when placing or answering calls. (Note: removing items from the list is allowed but may cause inter-operability problems.)
 
     | Parameter | Description |
     |---        |---          |
@@ -67,7 +67,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
     |---        |---          |
     | clientId  | The client identifier of the WebRTC client that the call will be connected to. |
     | token     | The token is an authenication token. These are generated using an[ Aculab Cloud web service](https://www.aculab.com/cloud/other-apis/web-services/webrtc-clients?target=service_action_tabs&tab-id=webrtc-generate-token). |
-    | options   | When specified, an [AculabCloudOptions](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudCallOptions) object |
+    | options   | When specified, an [AculabCloudOptions](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcalloptions) object |
 
     This throws a string exception if:
     - the browser doesn't support calling the cloud
@@ -163,7 +163,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
     | Property        | Description |
     |---              |---          |
-    | call            | An [AculabCloudIncomingCall](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudIncomingCall) object. |
+    | call            | An [AculabCloudIncomingCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudincomingcall) object. |
     | from            | The CallerID passed by the remote party. |
     | type            | The type of the remote party. One of "client", "service" or "other". |
     | offeringAudio   | The remote party is offering to send audio. |
@@ -377,7 +377,7 @@ The class extends **AculabCloudCall**. This class represents incoming calls and 
 
     | Parameter | Description       |
     |---        |---                |
-    | options   | When specified, an [AculabCloudCallOptions](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudCallOptions) object. |
+    | options   | When specified, an [AculabCloudCallOptions](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcalloptions) object. |
 
 + #### reject
 
