@@ -12,7 +12,7 @@ You can include the JavaScript library by adding the following line to your HTML
 <script src="https://webrtc.aculabcloud.net/js/3/AculabCloudCaller.js" type="text/javascript"></script>
 ```
 
-The version 3 library is backwards compatible with the [version 2](https://www.aculab.com/cloud/other-apis/webrtc-interface/previous-releases/version-2) interface and also includes an implementation of the [version 1](https://www.aculab.com/cloud/other-apis/webrtc-interface/previous-releases/version-1) interface.
+The version 3 library is backwards compatible with the [version 2](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2) interface and also includes an implementation of the [version 1](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1) interface.
 
 The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc-interface/version-3/application-developer-guide) describes how to write applications that use the WebRTC Interface.
 
