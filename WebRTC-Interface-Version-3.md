@@ -128,3 +128,108 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
     This is the number of concurrent calls this client is allowed to handle. The default is 1. This value must be 1 or greater. The upper limit is browser dependent.
 
+### Callback Properties:
+
++ #### onIncomingState
+
+    **AculabCloudClient.onIncomingState**
+
+    Called when user registration state changes.
+
+    The object passed to the callback has the following properties:
+
+    | Parameter   | Description |
+    |---          |---          |
+    | ready       | A boolean indicating whether this client is waiting for incoming calls. |
+    | casue        | The reason for the registration state change. |
+    | retry       | A boolean indicating whether the client will automatically retry the registration. |
+
+    The property cause will be one of the following strings:
+
+    | Cause          | Description |
+    |---             |---          |
+    | 'DISCONNECTED' | The connection to the cloud has been lost. |
+    | 'INVALIDTOKEN' | The token specified is not valid (for example, it has expired). |
+    | 'FAILED'       | The registration was unsuccessful for some other reason. |
+    | 'NORMAL'       | The state change was in response to API calls |
+
++ #### onIncoming
+
+    **AculabCloudClient.onIncoming**
+
+    Called when an incoming call occurs. If this is null or throws an exception, the incoming call is rejected.
+
+    The object passed to the callback has the following properties:
+
+    | Property        | Description |
+    |---              |---          |
+    | call            | An [AculabCloudIncomingCall](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudIncomingCall) object. |
+    | from            | The CallerID passed by the remote party. |
+    | type            | The type of the remote party. One of "client", "service" or "other". |
+    | offeringAudio   | The remote party is offering to send audio. |
+    | canReceiveAudio | The remote party can receive audio. |
+    | offeringVideo   | The remote party is offering to send video. |
+    | canReceiveVideo | The remote party can receive video. |
+
+    The progress of the incoming call is reported by callbacks. These should be set on the passed call object before returning from the callback function.
+
+## AculabCloudCallOptions
+
+These objects provide a means to configure the calls to other WebRTC Client Instances. Objects of this type are usually created using object literal notation as there is no constructor. All properties are optional.
+
+### Properties:
+
++ #### constraints
+
+    **AculabCloudCallOptions.constraints**
+
+    A MediaStreamConstraints object. The default is "{ audio: true, video: false }".
+
++ #### receiveAudio
+
+    **AculabCloudCallOptions.receiveAudio**
+
+    Can be true, false or undefined. When undefined the client will receive audio if the constraints require an audio track and refuse to receive audio otherwise. The default is undefined.
+
++ #### receiveVideo
+
+    **AculabCloudCallOptions.receiveVideo**
+
+    Can be true, false or undefined. When undefined the client will receive video if the constraints require a video track and refuse to receive video otherwise. The default is undefined.
+
++ #### maxBitrateAudio
+
+    **AculabCloudCallOptions.maxBitrateAudio**
+
+    The maximum bitrate to use for audio. Set to Infinte to have no limit, undefined to use the browser default, or an integer which is in bits per second. The default is undefined.
+
++ #### maxBitrateVideo
+
+    **AculabCloudCallOptions.maxBitrateVideo**
+
+    The maximum bitrate to use for video. Set to Infinte to have no limit, undefined to use the browser default, or an integer which is in bits per second. The default is undefined.
+
++ #### codecs
+
+    **AculabCloudCallOptions.codecs**
+
+    An object
+
++ #### codecs.audio
+
+    **AculabCloudCallOptions.codecs.audio**
+
+    An array of RTCRtpCodecCapability, such as that returned by getCodecList("audio"). The default is an empty array, which results in using the browser defaults.
+
++ #### codecs.codecs.video
+
+    **AculabCloudCallOptions.codecs.video**
+
+    An array of RTCRtpCodecCapability, such as that returned by getCodecList("video"). The default is an empty array, which results in using the browser defaults.
+
+
+
+
+
+
+
