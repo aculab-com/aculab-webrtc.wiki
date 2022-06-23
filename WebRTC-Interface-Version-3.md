@@ -27,7 +27,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 ### Constructor
 
-+ AculabCloudClient.constructor(cloudId, webRtcAccessKey, clientId, logLevel)
++ **AculabCloudClient.constructor(cloudId, webRtcAccessKey, clientId, logLevel)**
 
     Creates an AculabCloudClient object  
     | Parameter       | Description |
