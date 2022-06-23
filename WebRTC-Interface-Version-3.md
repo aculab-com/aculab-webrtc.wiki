@@ -11,3 +11,58 @@ You can include the JavaScript library by adding the following line to your HTML
 ```html
 <script src="https://webrtc.aculabcloud.net/js/3/AculabCloudCaller.js" type="text/javascript"></script>
 ```
+
+The version 3 library is backwards compatible with the [version 2](https://www.aculab.com/cloud/other-apis/webrtc-interface/previous-releases/version-2) interface and also includes an implementation of the [version 1](https://www.aculab.com/cloud/other-apis/webrtc-interface/previous-releases/version-1) interface.
+
+The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc-interface/version-3/application-developer-guide) describes how to write applications that use the WebRTC Interface.
+
+### API Classes
+- AculabCloudClient
+- AculabCloudCallOptions
+- AculabCloudCall
+- AculabCloudOutgoingCall
+- AculabCloudIncomingCall
+
+#### AculabCloudClient
+
+AculabCloudClient Constructor:
+
++ AculabCloudClient.constructor(cloudId, webRtcAccessKey, clientId, logLevel)
+
+    Creates an AculabCloudClient object  
+    | Parameter       | Description |
+    |----------       |------------ |
+    | cloudId         | The identifier of the [Aculab Cloud](https://www.aculab.com/cloud/guides/cloud-regions) where services that interact with the user are located (e.g. 1-2-0). |
+    | webRtcAccessKey | The [WebRTC access key](https://cloud.aculab.com/home/webrtcsettings) of your Aculab Cloud account. |
+    | clientId        | identifies this client object. It is the value that will be placed in the call_from field in the call details of the application's main channel when making calls to inbound services. It is also the value used when services make outbound calls to WebRTC clients. This can only contain alphanumeric and +-._ characters. |
+    | logLevel        | A numeric value between 0 and 6 inclusive. 0 disables logging and 6 is the most detailed logging. |
+
+    This throws a string exception if any parameter is invalid.
+
+AculabCloudClient Functions:
+
++ static boolean AculabCloudClient.isSupported()
+
+    Returns true if the browser supports the necessary functionality and false if not.
+
++ static array AculabCloudClient.getCodecList(mediaType)
+
+    Returns an array of RTCRtpCodecCapability objects, if the browser supports the necessary functionality and an empty array if not. The list can be reordered to set a preferred codec and passed in an [AculabCloudCallOptions](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudCallOptions) object when placing or answering calls. (Note: removing items from the list is allowed but may cause inter-operability problems.)
+
+    | Parameter | Description |
+    |---        |---          |
+    | mediaType | Either "audio" or "video". |
+
++ AculabCloudOutgoingCall AculabCloudClient.callClient(clientId, token, options)
+
+    This initiates a call to the specified WebRTC Client instance. Call progress is reported by callbacks, these should be set on the object returned by this function.
+
+    | Parameter | Description |
+    |---        |---          |
+    | clientId  | The client identifier of the WebRTC client that the call will be connected to. |
+    | token     | The token is an authenication token. These are generated using an[ Aculab Cloud web service](https://www.aculab.com/cloud/other-apis/web-services/webrtc-clients?target=service_action_tabs&tab-id=webrtc-generate-token). |
+    | options   | When specified, an [AculabCloudOptions](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudCallOptions) object |
+
+
+
+
