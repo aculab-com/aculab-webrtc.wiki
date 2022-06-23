@@ -47,7 +47,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
     Returns true if the browser supports the necessary functionality and false if not.
 
-+ #### getCodecList(mediaType)
++ #### getCodecList
 
     **static array AculabCloudClient.getCodecList(mediaType)**
 
@@ -227,9 +227,166 @@ These objects provide a means to configure the calls to other WebRTC Client Inst
 
     An array of RTCRtpCodecCapability, such as that returned by getCodecList("video"). The default is an empty array, which results in using the browser defaults.
 
+## AculabCloudCall
 
+The base class for call objects. Instances derived from this object are returned by **callService()** and **callClient()** or passed in calls to the **onIncoming** callback.
 
+### Functions:
 
++ #### callId
 
+    **string AculabCloudCall.callId()**
 
+    Gets the call identifier used for the call.
 
+    For outgoing calls, this may return undefined until the **onConnecting** callback gets called. It is always available for incoming calls.
+
++ #### mute
+
+    **void AculabCloudCall.mute(mic, outputAudio, camera, outputVideo)**
+
+    Mutes audio and video for the call.
+
+    | Parameter   | Description       |
+    |---          |---                |
+    | mic         | A boolean. If true, then the microphone (sent audio) is muted. If false, then the microphone is unmuted. |
+    | outputAudio | A boolean. If true, then the received audio is muted. If false, then the received audio is unmuted. |
+    | camera      | A boolean or undefined. If true, then the camera track (sent video) has every frame filled entirely with black pixels. If false, then the camera track is sent unaltered. If undefined, the mic value is applied. |
+    | outputVideo | A boolean or undefined. If true, then the received video track has every frame filled entirely with black pixels. If false, then the received video is unaltered. If undefined, the outputAudio value is applied. |
+
++ #### sendDtmf
+
+    **void AculabCloudCall.sendDtmf(dtmfStr)**
+
+    Sends DTMF characters.
+
+    | Parameter | Description |
+    |---        |---          |
+    | dtmfStr   | A string containing the DTMF digits to be sent. Valid characters are 0,1,2,3,4,5,6,7,8,9,*,#,A,B,C and D. |
+
+    This throws a string exception if there is an invalid digit in the string.
+
++ #### disconnect
+
+    **void AculabCloudCall.disconnect()**
+
+    Disconnects the call. This can be called at any time.
+
+### Callback Properties:
+
++ #### onDisconnect
+
+    **AculabCloudCall.onDisconnect**
+
+    The call has disconnected.
+
+    The object passed to the callback has the following properties:
+
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
+    | cause    | A boolean. If true, then the received audio is muted. If false, then the received audio is unmuted. |
+
+    The object passed to the callback has the following properties:
+
+    | Cause          | Description       |
+    |---             |---                |
+    | 'MIC_ERROR'    | No microphone is available, usually because the user refused access or there is no microphone. |
+    | 'BUSY'         | The service called hangup() with the busy cause or the service could not be started (due to limited UAS capacity, for example). |
+    | 'UNOBTAINABLE' | The specified incoming service name does not exist. |
+    | 'MOVED'        | The service attempted to redirect the call. |
+    | 'REJECTED'     | The call was rejected either by the incoming service or an intermediary. |
+    | 'NOANSWER'     | The call did not connect. |
+    | 'FAILED'       | The call was unsuccessful for some other reason. |
+    | 'ERROR'        | An internal error occurred. |
+    | 'NORMAL'       | The call has disconnected in the normal way after having connected. |
+
++ #### onMedia
+
+    **AculabCloudCall.onMedia**
+
+    Called when remote media is available to be played to the user.
+
+    The object passed to the callback has the following properties:
+
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
+    | stream   | A MediaStream object suitable connecting to a **<video>** or **<audio>** HTMLMediaElement as the **srcObject**. |
+
++ #### onConnecting
+
+    **AculabCloudCall.onConnecting**
+
+    Called once the local media stream has been obtained and the connection to the Aculab Cloud has been established. The browser will now start to prepare the sockets needed to transport the call media. The stream passed is the local media stream. This can be used to display the local camera view. The audio track should not be played to prevent echo.
+
+    The object passed to the callback has the following properties:
+
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
+    | stream   | A MediaStream object suitable connecting to a **<video>** HTMLMediaElement as the **srcObject**. |
+
++ #### onConnected
+
+    **AculabCloudCall.onConnected**
+
+    Called when the call has been answered.
+
+    The object passed to the callback has the following properties:
+
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
+
+## AculabCloudOutgoingCall
+
+The class extends **AculabCloudCall.** This class represents outgoing calls and is returned by AculabCloudClient.**callService()** and AculabCloudClient.**callClient()**.
+
+### Callback Properties:
+
++ #### onRinging
+
+    **AculabCloudOutgoingCall.onRinging**
+
+    Called when incoming service has signalled that the call is ringing.
+
+    The object passed to the callback has the following properties:
+
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
+
+## AculabCloudIncomingCall
+
+The class extends **AculabCloudCall**. This class represents incoming calls and is passed in calls to the AculabCloudClient.**onIncoming()** callback.
+
+### Functions:
+
++ #### ringing
+
+    **void AculabCloudIncomingCall.ringing()**
+
+    Notify the calling service that the user is being alerted to the incoming call.
+
++ #### answer
+
+    **void AculabCloudIncomingCall.answer(options)**
+
+    Answer the incoming call.
+
+    | Parameter | Description       |
+    |---        |---                |
+    | options   | When specified, an [AculabCloudCallOptions](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudCallOptions) object. |
+
++ #### reject
+
+    **void AculabCloudIncomingCall.reject(cause)**
+
+    Reject the incoming call.
+
+    | Parameter | Description       |
+    |---        |---                |
+    | cause     | The cause to give for rejecting the call. The value should be a SIP response code between 400 and 699 inclusive. If no cause is given or the specified cause is not a number, the cause 486 (Busy Here) will be used. |
+
+    This throws a string exception if the cause is not in the valid range.
