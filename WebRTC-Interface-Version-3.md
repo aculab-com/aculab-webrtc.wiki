@@ -2,7 +2,7 @@ The interface consists of several JavaScript classes. These classes hide the com
 
 The callback properties of each object instance must be either null or a function. When an event occurs, the function will be passed a single object parameter. Information about the event is included as properties of that object. All such properties are detailed below.
 
-## Integrating WebRTC
+# Integrating WebRTC
 
 Implementations of WebRTC are still evolving and each browser has different levels of support for codecs and other WebRTC features. Before deployment, please be sure to try out our WebRTC interface in the environment where you expect to use it.
 
@@ -16,16 +16,16 @@ The version 3 library is backwards compatible with the [version 2](https://www.a
 
 The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc-interface/version-3/application-developer-guide) describes how to write applications that use the WebRTC Interface.
 
-### API Classes
+## API Classes
 - [AculabCloudClient](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudclient)
 - AculabCloudCallOptions
 - AculabCloudCall
 - AculabCloudOutgoingCall
 - AculabCloudIncomingCall
 
-#### AculabCloudClient
+### AculabCloudClient
 
-##### Constructor:
+#### Constructor:
 
 + AculabCloudClient.constructor(cloudId, webRtcAccessKey, clientId, logLevel)
 
@@ -39,15 +39,15 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
     This throws a string exception if any parameter is invalid.
 
-##### Functions:
+#### Functions:
 
-+ ###### isSupported()
++ ##### isSupported()
 
     **static boolean AculabCloudClient.isSupported()**
 
     Returns true if the browser supports the necessary functionality and false if not.
 
-+ ###### getCodecList(mediaType)
++ ##### getCodecList(mediaType)
 
     **static array AculabCloudClient.getCodecList(mediaType)**
 
@@ -57,7 +57,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
     |---        |---          |
     | mediaType | Either "audio" or "video". |
 
-+ ###### callClient(clientId, token, options)
++ ##### callClient(clientId, token, options)
 
     **AculabCloudOutgoingCall AculabCloudClient.callClient(clientId, token, options)**
 
@@ -70,13 +70,12 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
     | options   | When specified, an [AculabCloudOptions](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/#AculabCloudCallOptions) object |
 
     This throws a string exception if:
-
     - the browser doesn't support calling the cloud
     - there are too many calls already in progress
     - clientId contains disallowed characters
     - token format is invalid
 
-+ ###### callService(serviceName)
++ ##### callService(serviceName)
 
     **AculabCloudOutgoingCall AculabCloudClient.callService(serviceName)**
 
@@ -87,8 +86,29 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
     | serviceName | The name of the Aculab Cloud incoming service that the call will be connected to. |
 
     This throws a string exception if:
-
     - the browser doesn't support calling the cloud
     - there are too many calls already in progress
     - serviceName contains disallowed characters 
+
++ ##### makeOutgoing(serviceName)
+
+    **AculabCloudOutgoingCall AculabCloudClient.makeOutgoing(serviceName)**
+
+    Deprecated. An alias for callService() for backwards compatibility with version 2 API.
+
++ ##### enableIncoming(token)
+
+    **void AculabCloudClient.enableIncoming(token)**
+
+    This function initiates registration of this client object as the destination for calls to the clientId specified in the constructor. The status of the registration is reported by the onIncomingState callback.
+
+    | Parameter   | Description |
+    |---          |---          |
+    | token | The token is an authenication token. These are generated using an[ Aculab Cloud web service](https://www.aculab.com/cloud/other-apis/web-services/webrtc-clients?target=service_action_tabs&tab-id=webrtc-generate-token). The token can be updated by calling this function with the new token. |
+
+   This throws a string exception if the token format is invalid.
+
+
+
+
 
