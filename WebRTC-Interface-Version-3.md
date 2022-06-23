@@ -18,7 +18,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 # API Classes
 - [AculabCloudClient](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudclient)
-- AculabCloudCallOptions
+- [AculabCloudCallOptions](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcalloptions)
 - AculabCloudCall
 - AculabCloudOutgoingCall
 - AculabCloudIncomingCall
@@ -41,7 +41,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 ### Functions:
 
-+ #### isSupported()
++ #### isSupported
 
     **static boolean AculabCloudClient.isSupported()**
 
@@ -57,7 +57,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
     |---        |---          |
     | mediaType | Either "audio" or "video". |
 
-+ #### callClient(clientId, token, options)
++ #### callClient
 
     **AculabCloudOutgoingCall AculabCloudClient.callClient(clientId, token, options)**
 
@@ -75,7 +75,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
     - clientId contains disallowed characters
     - token format is invalid
 
-+ #### callService(serviceName)
++ #### callService
 
     **AculabCloudOutgoingCall AculabCloudClient.callService(serviceName)**
 
@@ -90,13 +90,13 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
     - there are too many calls already in progress
     - serviceName contains disallowed characters 
 
-+ #### makeOutgoing(serviceName)
++ #### makeOutgoing
 
     **AculabCloudOutgoingCall AculabCloudClient.makeOutgoing(serviceName)**
 
     Deprecated. An alias for callService() for backwards compatibility with version 2 API.
 
-+ #### enableIncoming(token)
++ #### enableIncoming
 
     **void AculabCloudClient.enableIncoming(token)**
 
@@ -108,7 +108,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
    This throws a string exception if the token format is invalid.
 
-+ #### disableIncoming()
++ #### disableIncoming
 
     **void AculabCloudClient.disableIncoming()**
 
