@@ -34,24 +34,27 @@ Object that provides access to the WebRTC interface on Aculab Cloud. A page can 
 
 + #### isSupported
 
-    **static boolean AculabCloudClient.isSupported()**
+    **boolean AculabCloudCaller.isSupported()**
 
     Returns true if the browser supports the necessary functionality and false if not.
 
-+ #### makeOutgoing
++ #### makeCall
 
-    **AculabCloudOutgoingCall AculabCloudClient.makeOutgoing(serviceName)**
+    **void AculabCloudCaller.makeCall(cloudid, servicename, callerid)**
 
-    This initiates a call to the specified Aculab Cloud incoming service. Call progress is reported by callbacks, these should be set on the object returned by this function.
+    Initiates the call to the specified Aculab Cloud incoming service. Call progress is reported by the callbacks, so these should be set before calling this function.
 
     | Parameter   | Description |
     |---          |---          |
-    | serviceName | The name of the Aculab Cloud incoming service that the call will be connected to. |
+    | cloudId     | The identifier of the [Aculab Cloud](https://www.aculab.com/cloud/guides/cloud-regions) that is hosting the incoming service (e.g. 1-2-0). |
+    | serviceName | The name of the Aculab Cloud incoming service that the call will be connected to. Must be a valid SIP URI 'user' element, see [RFC 3261 - Section 25](http://tools.ietf.org/html/rfc3261#section-25) for details. |
+    | callerid    | The value that will be placed in the call_from field in the call details of the application's main channel. Must be a valid SIP URI 'user' element, see [RFC 3261 - Section 25](http://tools.ietf.org/html/rfc3261#section-25) for details. |
 
     This throws a string exception if:
     - the browser doesn't support calling the cloud
-    - there are too many calls already in progress
-    - serviceName contains disallowed characters 
+    - there is another call already in progress
+    - the cloudid is not of the correct format (i.e. X-Y-Z)
+    - either servicename or callerid contain disallowed characters  
 
 + #### enableIncoming
 
