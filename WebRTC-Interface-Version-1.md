@@ -9,8 +9,16 @@ The WebRTC specification is currently a moving target and, along with the rest o
 - Include the JavaScript library by adding the following line to your HTML header: 
 
   ```html
-  <script src="https://webrtc.aculabcloud.net/js/2/AculabCloudCaller.js" type="text/javascript"></script>
+  <script src="https://webrtc.aculabcloud.net/js/1/AculabCloudCaller.js" type="text/javascript"></script>
   ```
+
+- In your HTML page, create a WebRTC element by adding the following:
+
+  ```html
+  <audio id="player"></audio>
+  ```
+
+- Use our [cut down template](https://cloud.aculab.com/js/webrtc-demo-cutdown.js) as a base for your JavaScript code.
 
 The version 2 library also includes an implementation of the [version 1](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1) interface.
 
