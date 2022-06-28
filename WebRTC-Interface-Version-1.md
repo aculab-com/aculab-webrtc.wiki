@@ -56,17 +56,36 @@ Object that provides access to the WebRTC interface on Aculab Cloud. A page can 
     - the cloudid is not of the correct format (i.e. X-Y-Z)
     - either servicename or callerid contain disallowed characters  
 
-+ #### enableIncoming
++ #### sendDtmf
 
-    **void AculabCloudClient.enableIncoming(token)**
+    **void AculabCloudCaller.sendDtmf(dtmf_str)**
 
-    This function initiates registration of this client object as the destination for calls to the specified user. The status of the registration is reported by the onIncomingState callback.
+    Sends DTMF characters.
 
-    | Parameter   | Description |
-    |---          |---          |
-    | token | The token is an authenication token. These are generated using an[ Aculab Cloud web service](https://www.aculab.com/cloud/other-apis/web-services/webrtc-clients?target=service_action_tabs&tab-id=webrtc-generate-token). The token can be updated by calling this function with the new token. |
+    | Parameter | Description |
+    |---        |---          |
+    | dtmfStr   | A string containing the DTMF digits to be sent. Valid characters are 0,1,2,3,4,5,6,7,8,9,*,#,A,B,C and D. |
 
-   This throws a string exception if the token format is invalid.
+    This throws a string exception if there is an invalid digit in the string. There is no return value.
+
++ #### disconnect
+
+    **void AculabCloudCaller.disconnect()**
+
+    Disconnects any existing call. This can be called at any time.
+
++ #### attachMediaStreamToElement
+
+    **void AculabCloudCaller.attachMediaStreamToElement(element, stream)**
+
+    Attaches the media **stream** to the **\<audio> element**. It does not force the element into the playing state.
+
+    | Parameter | Description |
+    |---        |---          |
+    | element   | The <audio> element |
+    | steam     | The media stream at attach |
+
+   *This is a helper function to deal with the different ways browsers currently handle attaching media streams to **\<audio>** elements. You may use your own code to perform this action. However, if you have used this function then **detachMediaStreamFromElement()** must be called when the call disconnects to ensure all resources can be released.*
 
 + #### disableIncoming
 
@@ -145,23 +164,7 @@ The base class for call objects. Instances derived from this object are returned
     | mic         | A boolean. If true, then the microphone (sent audio) is muted. If false, then the microphone is unmuted. |
     | output      | A boolean. If true, then the received audio is muted. If false, then the received audio is unmuted. |
 
-+ #### sendDtmf
 
-    **void AculabCloudCall.sendDtmf(dtmfStr)**
-
-    Sends DTMF characters.
-
-    | Parameter | Description |
-    |---        |---          |
-    | dtmfStr   | A string containing the DTMF digits to be sent. Valid characters are 0,1,2,3,4,5,6,7,8,9,*,#,A,B,C and D. |
-
-    This throws a string exception if there is an invalid digit in the string.
-
-+ #### disconnect
-
-    **void AculabCloudCall.disconnect()**
-
-    Disconnects the call. This can be called at any time.
 
 ### Callback Properties:
 
