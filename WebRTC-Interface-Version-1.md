@@ -20,31 +20,15 @@ The WebRTC specification is currently a moving target and, along with the rest o
 
 - Use our [cut down template](https://cloud.aculab.com/js/webrtc-demo-cutdown.js) as a base for your JavaScript code.
 
-The version 2 library also includes an implementation of the [version 1](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1) interface.
+## API - AculabCloudCaller
 
-The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc-interface/previous-releases/version-2/application-developer-guide) describes how to write applications that use the WebRTC Interface.
-
-# API Classes
-- [AculabCloudClient](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#aculabcloudclient)
-- [AculabCloudCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#aculabcloudcall)
-- [AculabCloudOutgoingCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#aculabcloudoutgoingcall)
-- [AculabCloudIncomingCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#aculabcloudincomingcall)
-
-## AculabCloudClient
+Object that provides access to the WebRTC interface on Aculab Cloud. A page can have more than one AculabCloudCaller at a time.
 
 ### Constructor
 
-+ **AculabCloudClient.constructor(cloudId, webRtcAccessKey, clientId, logLevel)**
++ **AculabCloudCaller.AculabCloudCaller()**
 
-    Creates an AculabCloudClient object  
-    | Parameter       | Description |
-    |----------       |------------ |
-    | cloudId         | The identifier of the [Aculab Cloud](https://www.aculab.com/cloud/guides/cloud-regions) where services that interact with the user are located (e.g. 1-2-0). |
-    | webRtcAccessKey | The [WebRTC access key](https://cloud.aculab.com/home/webrtcsettings) of your Aculab Cloud account. |
-    | clientId        | identifies this client object. It is the value that will be placed in the call_from field in the call details of the application's main channel when making calls to inbound services. It is also the value used when services make outbound calls to WebRTC clients. This can only contain alphanumeric and +-._ characters. |
-    | logLevel        | A numeric value between 0 and 6 inclusive. 0 disables logging and 6 is the most detailed logging. |
-
-    This throws a string exception if any parameter is invalid.
+    Creates an AculabCloudCaller object
 
 ### Functions:
 
