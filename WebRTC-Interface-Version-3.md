@@ -312,7 +312,7 @@ The base class for call objects. Instances derived from this object are returned
     | Property | Description       |
     |---       |---                |
     | call     | The call object that is reporting the event. |
-    | stream   | A MediaStream object suitable connecting to a **<video>** or **<audio>** HTMLMediaElement as the **srcObject**. |
+    | stream   | A MediaStream object suitable connecting to a **\<video>** or **\<audio>** HTMLMediaElement as the **srcObject**. |
 
 + #### onConnecting
 
@@ -325,7 +325,7 @@ The base class for call objects. Instances derived from this object are returned
     | Property | Description       |
     |---       |---                |
     | call     | The call object that is reporting the event. |
-    | stream   | A MediaStream object suitable connecting to a **<video>** HTMLMediaElement as the **srcObject**. |
+    | stream   | A MediaStream object suitable connecting to a **\<video>** HTMLMediaElement as the **srcObject**. |
 
 + #### onConnected
 
