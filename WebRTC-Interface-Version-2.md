@@ -89,7 +89,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 + #### maxConcurrent
 
-    *AculabCloudClient.maxConcurrent**
+    **AculabCloudClient.maxConcurrent**
 
     This is the number of concurrent calls this client is allowed to handle. The default is 1. This value must be 1 or greater. The upper limit is browser dependent.
 
@@ -208,7 +208,7 @@ The base class for call objects. Instances derived from this object are returned
     | Property | Description       |
     |---       |---                |
     | call     | The call object that is reporting the event. |
-    | stream   | A MediaStream object suitable connecting to a **<video>** or **<audio>** HTMLMediaElement as the **srcObject**. |
+    | stream   | A MediaStream object suitable connecting to an **\<audio>** HTMLMediaElement as the **srcObject**. |
 
 + #### onConnecting
 
