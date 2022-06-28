@@ -82,200 +82,87 @@ Object that provides access to the WebRTC interface on Aculab Cloud. A page can 
 
     | Parameter | Description |
     |---        |---          |
-    | element   | The <audio> element |
+    | element   | The \<audio> element |
     | steam     | The media stream at attach |
 
    *This is a helper function to deal with the different ways browsers currently handle attaching media streams to **\<audio>** elements. You may use your own code to perform this action. However, if you have used this function then **detachMediaStreamFromElement()** must be called when the call disconnects to ensure all resources can be released.*
 
-+ #### disableIncoming
++ #### detachMediaStreamFromElement
 
-    **void AculabCloudClient.disableIncoming()**
+    **void AculabCloudCaller.detachMediaStreamFromElement(element)**
 
-    This function initiates the removal of this client as the destination for call to the specified user. The status of the registration is reported by the onIncomingState callback.
+    Detaches any current media stream from the **\<audio> element**. This should be called when the call disconnects to ensure the resources are released.
 
 ### Properties:
 
 + #### iceServers
 
-    **AculabCloudClient.iceServers**
+    **AculabCloudCaller.iceServers**
 
-    Must be null or an array of RTCIceServer objects. This value can be changed at any time. Outgoing calls will use the value set when the call is made. Incoming calls will use the value set when the call is answered. If the value is null, an Aculab provided set of iceServers is used. Using an empty array will disable the Aculab provided iceServers.
+    Must be null or an array of RTCIceServer objects. If used, this must be set before calling makeCall().
 
-+ #### maxConcurrent
++ #### logLevel
 
-    *AculabCloudClient.maxConcurrent**
+    **AculabCloudCaller.logLevel**
 
-    This is the number of concurrent calls this client is allowed to handle. The default is 1. This value must be 1 or greater. The upper limit is browser dependent.
-
-### Callback Properties:
-
-+ #### onIncomingState
-
-    **AculabCloudClient.onIncomingState**
-
-    Called when user registration state changes.
-
-    The object passed to the callback has the following properties:
-
-    | Parameter   | Description |
-    |---          |---          |
-    | ready       | A boolean indicating whether this client is waiting for incoming calls. |
-    | casue        | The reason for the registration state change. |
-    | retry       | A boolean indicating whether the client will automatically retry the registration. |
-
-    The property **cause** will be one of the following strings:
-
-    | Cause          | Description |
-    |---             |---          |
-    | 'DISCONNECTED' | The connection to the cloud has been lost. |
-    | 'INVALIDTOKEN' | The token specified is not valid (for example, it has expired). |
-    | 'FAILED'       | The registration was unsuccessful for some other reason. |
-    | 'NORMAL'       | The state change was in response to API calls |
-
-+ #### onIncoming
-
-    **AculabCloudClient.onIncoming**
-
-    Called when an incoming call occurs. If this is null or throws an exception, the incoming call is rejected.
-
-    The object passed to the callback has the following properties:
-
-    | Property        | Description |
-    |---              |---          |
-    | call            | An [AculabCloudIncomingCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#aculabcloudincomingcall) object. |
-    | from            | The CallerID passed by the remote party. |
-
-    The progress of the incoming call is reported by callbacks. These should be set on the passed call object before returning from the callback function.
-
-## AculabCloudCall
-
-The base class for call objects. Instances derived from this object are returned by **makeOutgoing()** or passed in calls to the **onIncoming** callback.
-
-### Functions:
-
-+ #### mute
-
-    **void AculabCloudCall.mute(mic, output)**
-
-    Mutes audio for the call.
-
-    | Parameter   | Description       |
-    |---          |---                |
-    | mic         | A boolean. If true, then the microphone (sent audio) is muted. If false, then the microphone is unmuted. |
-    | output      | A boolean. If true, then the received audio is muted. If false, then the received audio is unmuted. |
-
-
+    Must be a numeric value between 0 and 3 inclusive. 0 disables logging
 
 ### Callback Properties:
+
+It is possible to set callback functions that trigger on WebRTC events, for example, when the call has disconnected, or ringing. Each of these callback properties must be either null or a function. The function will be passed a single object parameter. Additional information may be included as properties of that object. All such properties are detailed below.
 
 + #### onDisconnect
 
-    **AculabCloudCall.onDisconnect**
+    **AculabCloudCaller.onDisconnect**
 
-    The call has disconnected.
-
-    The object passed to the callback has the following properties:
-
-    | Property | Description       |
-    |---       |---                |
-    | call     | The call object that is reporting the event. |
-    | cause    | The reason the call disconnected. |
-
-    The property cause will be one of the following strings:
+    The call has disconnected. The parameter 'cause' will be one of the following strings:
 
     | Cause          | Description       |
     |---             |---                |
-    | 'MIC_ERROR'    | No microphone is available, usually because the user refused access or there is no microphone. |
-    | 'BUSY'         | The service called hangup() with the busy cause or the service could not be started (due to limited UAS capacity, for example). |
+    | 'MIC_ERROR'    | No microphone is available to the AculabCloudCaller, usually because the user refused access or there is no microphone. |
+    | 'BUSY'         | The incoming service called hangup() with the busy cause or the service could not be started (due to limited UAS capacity, for example).  |
     | 'UNOBTAINABLE' | The specified incoming service name does not exist. |
-    | 'MOVED'        | The service attempted to redirect the call. |
+    | 'MOVED'        | The incoming service attempted to redirect the call. |
     | 'REJECTED'     | The call was rejected either by the incoming service or an intermediary. |
     | 'NOANSWER'     | The call did not connect. |
     | 'FAILED'       | The call was unsuccessful for some other reason. |
     | 'ERROR'        | An internal error occurred. |
     | 'NORMAL'       | The call has disconnected in the normal way after having connected. |
 
++ #### onRinging
+
+    **AculabCloudCaller.onRinging**
+
+    The incoming service has signalled that the call is ringing.
+
 + #### onMedia
 
-    **AculabCloudCall.onMedia**
+    **AculabCloudCaller.onMedia**
 
-    Called when remote media is available to be played to the user.
-
-    The object passed to the callback has the following properties:
+    Called when remote media is available to be rendered to the user. The parameter object will have a 'stream' property:
 
     | Property | Description       |
     |---       |---                |
-    | call     | The call object that is reporting the event. |
-    | stream   | A MediaStream object suitable connecting to a **<video>** or **<audio>** HTMLMediaElement as the **srcObject**. |
+    | stream   | A MediaStream object suitable for passing to the **attachMediaStreamToElement()** function above. |
 
 + #### onConnecting
 
-    **AculabCloudCall.onConnecting**
+    **AculabCloudCaller.onConnecting**
 
-    Called once the local microphone input has been obtained and the connection to the Aculab Cloud has been established. The browser will now start to prepare the sockets needed to transport the call media.
-
-    The object passed to the callback has the following properties:
-
-    | Property | Description       |
-    |---       |---                |
-    | call     | The call object that is reporting the event. |
+    Called once the local microphone input has been obtained and the connection to the Aculab Cloud has been established. The browser will now start to prepare the sockets needed to transport the call media. Once this has been done, the request to start the incoming service will be sent.
 
 + #### onConnected
 
-    **AculabCloudCall.onConnected**
+    **AculabCloudCaller.onConnected**
 
-    Called when the call has been answered.
+    Called when the incoming service has answered the call.
 
-    The object passed to the callback has the following properties:
++ #### onError
 
-    | Property | Description       |
-    |---       |---                |
-    | call     | The call object that is reporting the event. |
+    **AculabCloudCaller.onError**
 
-## AculabCloudOutgoingCall
+    Called when an internal error has occurred. The parameter object will have the following properties:
 
-The class extends **AculabCloudCall**. This class represents outgoing calls and is returned by AculabCloudClient.**makeOutgoing()**.
-
-### Callback Properties:
-
-+ #### onRinging
-
-    **AculabCloudOutgoingCall.onRinging**
-
-    Called when incoming service has signalled that the call is ringing.
-
-    The object passed to the callback has the following properties:
-
-    | Property | Description       |
-    |---       |---                |
-    | call     | The call object that is reporting the event. |
-
-## AculabCloudIncomingCall
-
-The class extends **AculabCloudCall**. This class represents incoming calls and is passed in calls to the AculabCloudClient.**onIncoming()** callback.
-
-### Functions:
-
-+ #### ringing
-
-    **void AculabCloudIncomingCall.ringing()**
-
-    Notify the calling service that the user is being alerted to the incoming call.
-
-+ #### answer
-
-    **void AculabCloudIncomingCall.answer(options)**
-
-    Answer the incoming call.
-
-+ #### reject
-
-    **void AculabCloudIncomingCall.reject(cause)**
-
-    Reject the incoming call.
-
-    | Parameter | Description       |
-    |---        |---                |
-    | cause     | The cause to give for rejecting the call. The value should be a SIP response code between 400 and 699 inclusive. If no cause is given or the specified cause is not a number, the cause 486 (Busy Here) will be used. |
-
-    This throws a string exception if the cause is not in the valid range.
+    | Parameter | Description |
+    |---        |---          |
+    | error     | A string describing the error that has occurred. |
