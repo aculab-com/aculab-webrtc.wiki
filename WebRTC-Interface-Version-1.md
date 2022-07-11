@@ -26,7 +26,7 @@ Object that provides access to the WebRTC interface on Aculab Cloud. A page can 
 
 ### Constructor
 
-+ **AculabCloudCaller.AculabCloudCaller()**
++ AculabCloudCaller.**AculabCloudCaller()**
 
     Creates an AculabCloudCaller object
 
@@ -34,13 +34,13 @@ Object that provides access to the WebRTC interface on Aculab Cloud. A page can 
 
 + #### isSupported
 
-    **boolean AculabCloudCaller.isSupported()**
+    boolean AculabCloudCaller.**isSupported()**
 
     Returns true if the browser supports the necessary functionality and false if not.
 
 + #### makeCall
 
-    **void AculabCloudCaller.makeCall(cloudid, servicename, callerid)**
+    void AculabCloudCaller.**makeCall(cloudid, servicename, callerid)**
 
     Initiates the call to the specified Aculab Cloud incoming service. Call progress is reported by the callbacks, so these should be set before calling this function.
 
@@ -58,7 +58,7 @@ Object that provides access to the WebRTC interface on Aculab Cloud. A page can 
 
 + #### sendDtmf
 
-    **void AculabCloudCaller.sendDtmf(dtmf_str)**
+    void AculabCloudCaller.**sendDtmf(dtmf_str)**
 
     Sends DTMF characters.
 
@@ -70,13 +70,13 @@ Object that provides access to the WebRTC interface on Aculab Cloud. A page can 
 
 + #### disconnect
 
-    **void AculabCloudCaller.disconnect()**
+    void AculabCloudCaller.**disconnect()**
 
     Disconnects any existing call. This can be called at any time.
 
 + #### attachMediaStreamToElement
 
-    **void AculabCloudCaller.attachMediaStreamToElement(element, stream)**
+    void AculabCloudCaller.**attachMediaStreamToElement(element, stream)**
 
     Attaches the media **stream** to the **\<audio> element**. It does not force the element into the playing state.
 
@@ -89,7 +89,7 @@ Object that provides access to the WebRTC interface on Aculab Cloud. A page can 
 
 + #### detachMediaStreamFromElement
 
-    **void AculabCloudCaller.detachMediaStreamFromElement(element)**
+    void AculabCloudCaller.**detachMediaStreamFromElement(element)**
 
     Detaches any current media stream from the **\<audio> element**. This should be called when the call disconnects to ensure the resources are released.
 
@@ -97,23 +97,23 @@ Object that provides access to the WebRTC interface on Aculab Cloud. A page can 
 
 + #### iceServers
 
-    **AculabCloudCaller.iceServers**
+    AculabCloudCaller.**iceServers**
 
     Must be null or an array of RTCIceServer objects. If used, this must be set before calling makeCall().
 
 + #### logLevel
 
-    **AculabCloudCaller.logLevel**
+    AculabCloudCaller.**logLevel**
 
     Must be a numeric value between 0 and 3 inclusive. 0 disables logging
 
 ### Callback Properties:
 
-It is possible to set callback functions that trigger on WebRTC events, for example, when the call has disconnected, or ringing. Each of these callback properties must be either null or a function. The function will be passed a single object parameter. Additional information may be included as properties of that object. All such properties are detailed below.
+It is possible to set callback functions that trigger on WebRTC events, for example, when the call has disconnected, or ringing. Each of these callback properties must be either **null** or a function. The function will be passed a single object parameter. Additional information may be included as properties of that object. All such properties are detailed below.
 
 + #### onDisconnect
 
-    **AculabCloudCaller.onDisconnect**
+    AculabCloudCaller.**onDisconnect**
 
     The call has disconnected. The parameter 'cause' will be one of the following strings:
 
@@ -131,13 +131,13 @@ It is possible to set callback functions that trigger on WebRTC events, for exam
 
 + #### onRinging
 
-    **AculabCloudCaller.onRinging**
+    AculabCloudCaller.**onRinging**
 
     The incoming service has signalled that the call is ringing.
 
 + #### onMedia
 
-    **AculabCloudCaller.onMedia**
+    AculabCloudCaller.**onMedia**
 
     Called when remote media is available to be rendered to the user. The parameter object will have a 'stream' property:
 
@@ -147,19 +147,19 @@ It is possible to set callback functions that trigger on WebRTC events, for exam
 
 + #### onConnecting
 
-    **AculabCloudCaller.onConnecting**
+    AculabCloudCaller.**onConnecting**
 
     Called once the local microphone input has been obtained and the connection to the Aculab Cloud has been established. The browser will now start to prepare the sockets needed to transport the call media. Once this has been done, the request to start the incoming service will be sent.
 
 + #### onConnected
 
-    **AculabCloudCaller.onConnected**
+    AculabCloudCaller.**onConnected**
 
     Called when the incoming service has answered the call.
 
 + #### onError
 
-    **AculabCloudCaller.onError**
+    AculabCloudCaller.**onError**
 
     Called when an internal error has occurred. The parameter object will have the following properties:
 
