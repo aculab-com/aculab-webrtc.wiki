@@ -197,3 +197,220 @@ if channel.start_call('webrtc:{0}'.format(clientId), call_from='441234567890') i
     pass
 ```
 
+### Accepting an Incoming WebRTC Call
+
+**onIncomingState**
+
+onIncomingState is used to inform you whether incoming WebRTC calls are enabled or disabled.
+
+```javascript
+function incomingState(obj) {
+    if (obj.ready) {
+        // We can receive incoming calls
+    } else {
+        // We cannot receive incoming calls
+        // Report obj.cause to the user
+    }
+}
+```
+
+
+**onIncoming**
+
+If WebRTC Client has been configured to accept incoming calls, then the onIncoming callback is used to accept any incoming call.
+
+The onIncoming callback should set up the AculabCloudIncomingCall callbacks, notify the user of the call, and send the ringing notification to the remote end.
+
+```javascript
+// newCall has been assigned to the onIncoming callback above
+function newCall(obj) {
+    call = obj.call;
+    callerId = obj.from;
+    inbound = true;
+
+    // Set up callbacks
+    call.onDisconnect = callDisconnected;
+    call.onMedia = gotMedia;
+    call.onConnecting = connecting;
+    call.onConnected = connected;
+
+    // Play a ringing to notify user of the call
+    // get the HTMLMediaElement element
+    var player = document.getElementById('player');
+    if (player.canPlayType('audio/wav')) {
+        player.loop = 'loop';
+        player.src = 'audio/ringing.wav';
+        player.type = 'audio/wav';
+        player.load();
+        var p = player.play();
+        if (p !== undefined) {
+            p.catch(error => {
+                // Handle error
+            });
+        }
+    } else {
+        // Browser can't play audio/wav
+    }
+
+    // Send ringing notification to the caller
+    call.ringing();
+}
+```
+
+See [Call Control Callbacks](https://www.aculab.com/cloud/webrtc/browser-interface/version-3/application-developer-guide/#call_control_callbacks) for information on these callbacks.
+
+
+**Answering the call**
+
+When the user accepts the incoming call the call's answer() function needs to be called. For calls from WebRTC Client instances, an AculabCloudCallOptions object can be passed to configure the media that is sent.
+
+
+### Call Control Callbacks
+
+The various call control callbacks have been set up in the code snippets above. Example code showing how these callbacks are implemented is shown in this section.
+
+**onDisconnect**
+
+This callback is called when the call has been disconnected. The player element should be reset, and any resources cleaned up.
+
+```javascript
+function callDisconnected(obj) {
+    // Notify the user that the call has disconnected.
+
+    // Stop anything that is playing
+    stopPlayer();
+
+    // reset state
+    call = null;
+    inbound = false;
+    isconnected = false;
+}
+
+// Function to stop the HTMLMediaElement element playing.
+// This is used by the callDisconnected and gotMedia callbacks.
+function stopPlayer() {
+    // Get the HTMLMediaElement element
+    var player = document.getElementById('player');
+
+    // Reset the player state
+    player.pause();
+    player.loop = '';
+    player.src = '';
+    player.srcObject = null;
+    player.type = '';
+    player.load();
+    playing_ringing = false;
+    gotremotestream = false;
+}
+```
+
+**onRinging**
+
+If you have not got an media stream from the remote end, then you can generate a ringtone locally.
+
+```javascript
+function callRinging(obj) {
+    // get the HTMLMediaElement element
+    var player = document.getElementById('player');
+    if (!playing_ringing) {
+        if (player.canPlayType('audio/wav')) {
+            // Play a ringback tone if we have not got an audio stream
+            // from the remote end
+            // gotremotestream is initialised in gotMedia()
+            if (!gotremotestream) {
+                player.loop = 'loop';
+                player.src = 'audio/ringback.wav';
+                player.type = 'audio/wav';
+                player.load();
+                var p = player.play();
+                if (p !== undefined) {
+                    p.catch(error => {
+                        // Handle error
+                    });
+                }
+            }
+        } else {
+            // Browser can't play audio/wav
+        }
+        playing_ringing = true;
+    }
+}
+```
+
+**onMedia**
+
+The onMedia callback is used to give you the remote media stream which you can connect to your HTMLMediaElement element.
+
+```javascript
+function gotMedia(obj) {
+    // Stop anything that is playing
+    stopPlayer();
+
+    var player = document.getElementById('player');
+    gotremotestream = true;
+    player.srcObject = obj.stream;
+    player.load();
+    var p = player.play();
+    if (p !== undefined) {
+        p.catch(error => {
+            // Handle error
+        });
+    }
+}
+```
+
+**onConnecting**
+
+onConnecting is called when the browser has the local media stream and is preparing the sockets needed to transport the call media. There is nothing that specifically needs doing in this callback, but it can be used to connect the local media stream to show the camera view.
+
+```javascript
+function connecting(obj) {
+    // Update a web page element to notify the user that the
+    // call is connecting
+}
+```
+
+**onConnected**
+
+When the call has been answered the onConnected callback will be called. You can use this callback to notify the user about call progress.
+
+```javascript
+function connected(obj) {
+    // Update a web page element to notify the user that the
+    // call is connected
+    isconnected = true;
+}
+```
+
+### Disconnecting a Call
+
+Disconnecting a connected call is as simple as calling disconnect() on the call object. Inbound calls that have not connected should be rejected with a valid SIP cause, for example 486 busy here, instead.
+
+```javascript
+function stopCall() {
+    if (call) {
+        // If inbound call has not been accepted, then reject the call
+        if (inbound && !isconnected) {
+            call.reject(486);
+        } else {
+            call.disconnect();
+        }
+    }
+}
+```
+
+### Call costs
+
+Calls from one WebRTC Client instance to another will incur costs. These can be found in [CDR reports](https://www.aculab.com/cloud/other-apis/web-services/generating-reports) or by calling the [application status](https://www.aculab.com/cloud/other-apis/web-services/starting-outbound-services?target=service_action_tabs&tab-id=application-status#application_status) web service. Each WebRTC call will be identified using an application instance id based on your WebRTC access key and the call Id of the call. The call Id can be obtained by calling **callId()** on the **AculabCloudCall** object. This data is then combined as "webrtc-\<webrtc access key>.\<call Id>".
+
+In a CDR report the "Call ID" for each call is the application instance id with the call Id appended in the form "webrtc-\<webrtc access key>.\<call Id>.\<call Id>".
+
+For example, with a WebRTC access key of "1234567890abcde1234567890" and a call Id of "abc123abc" then the application instance id would be "webrtc-1234567890abcde1234567890.abc123abc" and the Call ID would be "webrtc-1234567890abcde1234567890.abc123abc.abc123abc". 
+
+### Troubleshooting
+
+A number of common issues can cause problems with media in a WebRTC call.
+
+HTML5 autoplay blockers will prevent the HTMLMediaElement element from automatically playing the media from the remote end. Ensure that any blockers are disabled for your WebRTC page.
+
+If the same username is registered from more than one browser instance then the most recently registered instance will receive incoming WebRTC calls. As WebRTC Client instances are automatically re-registered at various intervals, the most recently registered instance may change without warning. Therefore, in general it's best to register a given username with only one browser instance at a time.
