@@ -27,7 +27,7 @@ The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wi
 
 ### Constructor
 
-+ **AculabCloudClient.constructor(cloudId, webRtcAccessKey, clientId, logLevel)**
++ AculabCloudClient.**constructor(cloudId, webRtcAccessKey, clientId, logLevel)**
 
     Creates an AculabCloudClient object  
     | Parameter       | Description |
@@ -43,13 +43,13 @@ The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wi
 
 + #### isSupported
 
-    **static boolean AculabCloudClient.isSupported()**
+    static boolean AculabCloudClient.**isSupported()**
 
     Returns true if the browser supports the necessary functionality and false if not.
 
 + #### getCodecList
 
-    **static array AculabCloudClient.getCodecList(mediaType)**
+    static array AculabCloudClient.**getCodecList(mediaType)**
 
     Returns an array of RTCRtpCodecCapability objects, if the browser supports the necessary functionality and an empty array if not. The list can be reordered to set a preferred codec and passed in an [AculabCloudCallOptions](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcalloptions) object when placing or answering calls. (Note: removing items from the list is allowed but may cause inter-operability problems.)
 
@@ -59,7 +59,7 @@ The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wi
 
 + #### callClient
 
-    **AculabCloudOutgoingCall AculabCloudClient.callClient(clientId, token, options)**
+    AculabCloudOutgoingCall AculabCloudClient.**callClient(clientId, token, options)**
 
     This initiates a call to the specified WebRTC Client instance. Call progress is reported by callbacks, these should be set on the object returned by this function.
 
@@ -77,7 +77,7 @@ The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wi
 
 + #### callService
 
-    **AculabCloudOutgoingCall AculabCloudClient.callService(serviceName)**
+    AculabCloudOutgoingCall AculabCloudClient.**callService(serviceName)**
 
     This initiates a call to the specified Aculab Cloud incoming service. Call progress is reported by callbacks, these should be set on the object returned by this function.
 
@@ -92,13 +92,13 @@ The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wi
 
 + #### makeOutgoing
 
-    **AculabCloudOutgoingCall AculabCloudClient.makeOutgoing(serviceName)**
+    AculabCloudOutgoingCall AculabCloudClient.**makeOutgoing(serviceName)**
 
     Deprecated. An alias for callService() for backwards compatibility with version 2 API.
 
 + #### enableIncoming
 
-    **void AculabCloudClient.enableIncoming(token)**
+    void AculabCloudClient.**enableIncoming(token)**
 
     This function initiates registration of this client object as the destination for calls to the clientId specified in the constructor. The status of the registration is reported by the onIncomingState callback.
 
@@ -110,7 +110,7 @@ The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wi
 
 + #### disableIncoming
 
-    **void AculabCloudClient.disableIncoming()**
+    void AculabCloudClient.**disableIncoming()**
 
     This function initiates the removal of this client as the destination for calls to the clientId specified in the constructor. The status of the registration is reported by the onIncomingState callback.
 
@@ -118,13 +118,13 @@ The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wi
 
 + #### iceServers
 
-    **AculabCloudClient.iceServers**
+    AculabCloudClient.**iceServers**
 
     Must be null or an array of RTCIceServer objects. This value can be changed at any time. Outgoing calls will use the value set when the call is made. Incoming calls will use the value set when the call is answered. If the value is null, an Aculab provided set of iceServers is used. Using an empty array will disable the Aculab provided iceServers.
 
 + #### maxConcurrent
 
-    *AculabCloudClient.maxConcurrent**
+    AculabCloudClient.**maxConcurrent**
 
     This is the number of concurrent calls this client is allowed to handle. The default is 1. This value must be 1 or greater. The upper limit is browser dependent.
 
@@ -132,7 +132,7 @@ The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wi
 
 + #### onIncomingState
 
-    **AculabCloudClient.onIncomingState**
+    AculabCloudClient.**onIncomingState**
 
     Called when user registration state changes.
 
@@ -155,7 +155,7 @@ The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wi
 
 + #### onIncoming
 
-    **AculabCloudClient.onIncoming**
+    AculabCloudClient.**onIncoming**
 
     Called when an incoming call occurs. If this is null or throws an exception, the incoming call is rejected.
 
@@ -181,51 +181,51 @@ These objects provide a means to configure the calls to other WebRTC Client Inst
 
 + #### constraints
 
-    **AculabCloudCallOptions.constraints**
+    AculabCloudCallOptions.**constraints**
 
-    A MediaStreamConstraints object. The default is "{ audio: true, video: false }".
+    A MediaStreamConstraints object. The default is **"{ audio: true, video: false }"**.
 
 + #### receiveAudio
 
-    **AculabCloudCallOptions.receiveAudio**
+    AculabCloudCallOptions.**receiveAudio**
 
     Can be true, false or undefined. When undefined the client will receive audio if the constraints require an audio track and refuse to receive audio otherwise. The default is undefined.
 
 + #### receiveVideo
 
-    **AculabCloudCallOptions.receiveVideo**
+    AculabCloudCallOptions.**receiveVideo**
 
     Can be true, false or undefined. When undefined the client will receive video if the constraints require a video track and refuse to receive video otherwise. The default is undefined.
 
 + #### maxBitrateAudio
 
-    **AculabCloudCallOptions.maxBitrateAudio**
+    AculabCloudCallOptions.**maxBitrateAudio**
 
     The maximum bitrate to use for audio. Set to Infinte to have no limit, undefined to use the browser default, or an integer which is in bits per second. The default is undefined.
 
 + #### maxBitrateVideo
 
-    **AculabCloudCallOptions.maxBitrateVideo**
+    AculabCloudCallOptions.**maxBitrateVideo**
 
     The maximum bitrate to use for video. Set to Infinte to have no limit, undefined to use the browser default, or an integer which is in bits per second. The default is undefined.
 
 + #### codecs
 
-    **AculabCloudCallOptions.codecs**
+    AculabCloudCallOptions.**codecs**
 
     An object
 
 + #### codecs.audio
 
-    **AculabCloudCallOptions.codecs.audio**
+    AculabCloudCallOptions.codecs.**audio**
 
-    An array of RTCRtpCodecCapability, such as that returned by getCodecList("audio"). The default is an empty array, which results in using the browser defaults.
+    An array of RTCRtpCodecCapability, such as that returned by **getCodecList("audio")**. The default is an empty array, which results in using the browser defaults.
 
 + #### codecs.codecs.video
 
-    **AculabCloudCallOptions.codecs.video**
+    AculabCloudCallOptions.codecs.**video**
 
-    An array of RTCRtpCodecCapability, such as that returned by getCodecList("video"). The default is an empty array, which results in using the browser defaults.
+    An array of RTCRtpCodecCapability, such as that returned by **getCodecList("video")**. The default is an empty array, which results in using the browser defaults.
 
 ## AculabCloudCall
 
@@ -235,7 +235,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### callId
 
-    **string AculabCloudCall.callId()**
+    string AculabCloudCall.**callId()**
 
     Gets the call identifier used for the call.
 
@@ -243,7 +243,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### mute
 
-    **void AculabCloudCall.mute(mic, outputAudio, camera, outputVideo)**
+    void AculabCloudCall.**mute(mic, outputAudio, camera, outputVideo)**
 
     Mutes audio and video for the call.
 
@@ -256,7 +256,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### sendDtmf
 
-    **void AculabCloudCall.sendDtmf(dtmfStr)**
+    void AculabCloudCall.**sendDtmf(dtmfStr)**
 
     Sends DTMF characters.
 
@@ -268,7 +268,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### disconnect
 
-    **void AculabCloudCall.disconnect()**
+    void AculabCloudCall.**disconnect()**
 
     Disconnects the call. This can be called at any time.
 
@@ -276,7 +276,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### onDisconnect
 
-    **AculabCloudCall.onDisconnect**
+    AculabCloudCall.**onDisconnect**
 
     The call has disconnected.
 
@@ -287,7 +287,7 @@ The base class for call objects. Instances derived from this object are returned
     | call     | The call object that is reporting the event. |
     | cause    | The reason the call disconnected. |
 
-    The property cause will be one of the following strings:
+    The property **cause** will be one of the following strings:
 
     | Cause          | Description       |
     |---             |---                |
@@ -303,7 +303,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### onMedia
 
-    **AculabCloudCall.onMedia**
+    AculabCloudCall.**onMedia**
 
     Called when remote media is available to be played to the user.
 
@@ -316,7 +316,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### onConnecting
 
-    **AculabCloudCall.onConnecting**
+    AculabCloudCall.**onConnecting**
 
     Called once the local media stream has been obtained and the connection to the Aculab Cloud has been established. The browser will now start to prepare the sockets needed to transport the call media. The stream passed is the local media stream. This can be used to display the local camera view. The audio track should not be played to prevent echo.
 
@@ -329,7 +329,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### onConnected
 
-    **AculabCloudCall.onConnected**
+    AculabCloudCall.**onConnected**
 
     Called when the call has been answered.
 
@@ -347,7 +347,7 @@ The class extends **AculabCloudCall.** This class represents outgoing calls and 
 
 + #### onRinging
 
-    **AculabCloudOutgoingCall.onRinging**
+    AculabCloudOutgoingCall.**onRinging**
 
     Called when incoming service has signalled that the call is ringing.
 
@@ -365,13 +365,13 @@ The class extends **AculabCloudCall**. This class represents incoming calls and 
 
 + #### ringing
 
-    **void AculabCloudIncomingCall.ringing()**
+    void AculabCloudIncomingCall.**ringing()**
 
     Notify the calling service that the user is being alerted to the incoming call.
 
 + #### answer
 
-    **void AculabCloudIncomingCall.answer(options)**
+    void AculabCloudIncomingCall.**answer(options)**
 
     Answer the incoming call.
 
@@ -381,7 +381,7 @@ The class extends **AculabCloudCall**. This class represents incoming calls and 
 
 + #### reject
 
-    **void AculabCloudIncomingCall.reject(cause)**
+    void AculabCloudIncomingCall.**reject(cause)**
 
     Reject the incoming call.
 
