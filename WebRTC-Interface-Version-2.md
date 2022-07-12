@@ -26,7 +26,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 ### Constructor
 
-+ **AculabCloudClient.constructor(cloudId, webRtcAccessKey, clientId, logLevel)**
++ AculabCloudClient.**constructor(cloudId, webRtcAccessKey, clientId, logLevel)**
 
     Creates an AculabCloudClient object  
     | Parameter       | Description |
@@ -42,13 +42,13 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 + #### isSupported
 
-    **static boolean AculabCloudClient.isSupported()**
+    static boolean AculabCloudClient.**isSupported()**
 
     Returns true if the browser supports the necessary functionality and false if not.
 
 + #### makeOutgoing
 
-    **AculabCloudOutgoingCall AculabCloudClient.makeOutgoing(serviceName)**
+    AculabCloudOutgoingCall AculabCloudClient.**makeOutgoing(serviceName)**
 
     This initiates a call to the specified Aculab Cloud incoming service. Call progress is reported by callbacks, these should be set on the object returned by this function.
 
@@ -63,7 +63,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 + #### enableIncoming
 
-    **void AculabCloudClient.enableIncoming(token)**
+    void AculabCloudClient.**enableIncoming(token)**
 
     This function initiates registration of this client object as the destination for calls to the specified user. The status of the registration is reported by the onIncomingState callback.
 
@@ -75,7 +75,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 + #### disableIncoming
 
-    **void AculabCloudClient.disableIncoming()**
+    void AculabCloudClient.**disableIncoming()**
 
     This function initiates the removal of this client as the destination for call to the specified user. The status of the registration is reported by the onIncomingState callback.
 
@@ -83,13 +83,13 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 + #### iceServers
 
-    **AculabCloudClient.iceServers**
+    AculabCloudClient.**iceServers**
 
     Must be null or an array of RTCIceServer objects. This value can be changed at any time. Outgoing calls will use the value set when the call is made. Incoming calls will use the value set when the call is answered. If the value is null, an Aculab provided set of iceServers is used. Using an empty array will disable the Aculab provided iceServers.
 
 + #### maxConcurrent
 
-    **AculabCloudClient.maxConcurrent**
+    AculabCloudClient.**maxConcurrent**
 
     This is the number of concurrent calls this client is allowed to handle. The default is 1. This value must be 1 or greater. The upper limit is browser dependent.
 
@@ -97,7 +97,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 + #### onIncomingState
 
-    **AculabCloudClient.onIncomingState**
+    AculabCloudClient.**onIncomingState**
 
     Called when user registration state changes.
 
@@ -120,7 +120,7 @@ The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc
 
 + #### onIncoming
 
-    **AculabCloudClient.onIncoming**
+    AculabCloudClient.**onIncoming**
 
     Called when an incoming call occurs. If this is null or throws an exception, the incoming call is rejected.
 
@@ -141,7 +141,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### mute
 
-    **void AculabCloudCall.mute(mic, output)**
+    void AculabCloudCall.**mute(mic, output)**
 
     Mutes audio for the call.
 
@@ -152,7 +152,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### sendDtmf
 
-    **void AculabCloudCall.sendDtmf(dtmfStr)**
+    void AculabCloudCall.**sendDtmf(dtmfStr)**
 
     Sends DTMF characters.
 
@@ -164,7 +164,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### disconnect
 
-    **void AculabCloudCall.disconnect()**
+    void AculabCloudCall.**disconnect()**
 
     Disconnects the call. This can be called at any time.
 
@@ -183,7 +183,7 @@ The base class for call objects. Instances derived from this object are returned
     | call     | The call object that is reporting the event. |
     | cause    | The reason the call disconnected. |
 
-    The property cause will be one of the following strings:
+    The property **cause** will be one of the following strings:
 
     | Cause          | Description       |
     |---             |---                |
@@ -199,7 +199,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### onMedia
 
-    **AculabCloudCall.onMedia**
+    AculabCloudCall.**onMedia**
 
     Called when remote media is available to be played to the user.
 
@@ -212,7 +212,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### onConnecting
 
-    **AculabCloudCall.onConnecting**
+    AculabCloudCall.**onConnecting**
 
     Called once the local microphone input has been obtained and the connection to the Aculab Cloud has been established. The browser will now start to prepare the sockets needed to transport the call media.
 
@@ -224,7 +224,7 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### onConnected
 
-    **AculabCloudCall.onConnected**
+    AculabCloudCall.**onConnected**
 
     Called when the call has been answered.
 
@@ -242,7 +242,7 @@ The class extends **AculabCloudCall**. This class represents outgoing calls and 
 
 + #### onRinging
 
-    **AculabCloudOutgoingCall.onRinging**
+    AculabCloudOutgoingCall.**onRinging**
 
     Called when incoming service has signalled that the call is ringing.
 
@@ -260,19 +260,19 @@ The class extends **AculabCloudCall**. This class represents incoming calls and 
 
 + #### ringing
 
-    **void AculabCloudIncomingCall.ringing()**
+    void AculabCloudIncomingCall.**ringing()**
 
     Notify the calling service that the user is being alerted to the incoming call.
 
 + #### answer
 
-    **void AculabCloudIncomingCall.answer(options)**
+    void AculabCloudIncomingCall.**answer(options)**
 
     Answer the incoming call.
 
 + #### reject
 
-    **void AculabCloudIncomingCall.reject(cause)**
+    void AculabCloudIncomingCall.**reject(cause)**
 
     Reject the incoming call.
 
