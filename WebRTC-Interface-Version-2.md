@@ -14,7 +14,7 @@ You can include the JavaScript library by adding the following line to your HTML
 
 The version 2 library also includes an implementation of the [version 1](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1) interface.
 
-The [Application Developer Guide](https://www.aculab.com/cloud/other-apis/webrtc-interface/previous-releases/version-2/application-developer-guide) describes how to write applications that use the WebRTC Interface.
+The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#troubleshooting) describes how to write applications that use the WebRTC Interface.
 
 # API Classes
 - [AculabCloudClient](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#aculabcloudclient)
