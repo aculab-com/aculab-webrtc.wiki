@@ -1,16 +1,16 @@
-- [How to Write WebRTC Apps]()
-- [Integrating WebRTC]()
-- [Registering a WebRTC Client Instance with Aculab Cloud]()
-- [Basics of Registering an Instance]()
-- [Enabling Incoming Calls on a WebRTC Client Instance]()
-- [Calling an Aculab Cloud Service from WebRTC]()
-- [Calling a WebRTC Client Instance from Aculab Cloud]()
-- [Calling a WebRTC Client Instance from the REST API Version 2.0]()
-- [Calling a WebRTC Client Instance from the UAS API]()
-- [Accepting an Incoming WebRTC Call]()
-- [Call Control Callbacks]()
-- [Disconnecting a Call]()
-- [Troubleshooting]()
+- [How to Write WebRTC Apps](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#how-to-write-webrtc-apps)
+- [Integrating WebRTC](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#integrating-webrtc)
+- [Registering a WebRTC Client Instance with Aculab Cloud](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#registering-a-webrtc-client-instance-with-aculab-cloud)
+- [Basics of Registering an Instance](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#basics-of-registering-an-instance)
+- [Enabling Incoming Calls on a WebRTC Client Instance](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#enabling-incoming-calls-on-a-webrtc-client-instance)
+- [Calling an Aculab Cloud Service from WebRTC](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#calling-an-aculab-cloud-service-from-webrtc)
+- [Calling a WebRTC Client Instance from Aculab Cloud](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#calling-a-webrtc-client-instance-from-aculab-cloud)
+- [Calling a WebRTC Client Instance from the REST API Version 2.0](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#calling-a-webrtc-client-instance-from-the-rest-api-version-20)
+- [Calling a WebRTC Client Instance from the UAS API](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#calling-a-webrtc-client-instance-from-the-uas-api)
+- [Accepting an Incoming WebRTC Call](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#accepting-an-incoming-webrtc-call)
+- [Call Control Callbacks](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#call-control-callbacks)
+- [Disconnecting a Call](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#disconnecting-a-call)
+- [Troubleshooting](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#troubleshooting)
 
 ### How to Write WebRTC Apps
 
@@ -18,7 +18,7 @@ This guide shows the basic steps how to write WebRTC applications for Aculab Clo
 
 WebRTC Client instances can call, and be called from, Aculab Cloud services only. They cannot call PSTN or SIP phones directly, although of course Aculab Cloud services can call those devices.
 
-A web page can handle a number of concurrent WebRTC Client instances. The maximum number of concurrent instances is browser dependent. The code shown in the [Integrating WebRTC](https://www.aculab.com/cloud/webrtc/browser-interface/previous-releases/version-2/application-developer-guide/#integrating_webrtc) section handles only one concurrent WebRTC Client instance.
+A web page can handle a number of concurrent WebRTC Client instances. The maximum number of concurrent instances is browser dependent. The code shown in the [Integrating WebRTC](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#integrating-webrtc) section handles only one concurrent WebRTC Client instance.
 
 ### Integrating WebRTC
 
@@ -68,7 +68,7 @@ acc.onIncoming = newCall;
 acc.onIncomingState = incomingState;
 ```
 
-See [Accepting an Incoming WebRTC Call](https://www.aculab.com/cloud/webrtc/browser-interface/previous-releases/version-2/application-developer-guide/#accepting_incoming_call) for information on the newCall and incomingState functions.
+See [Accepting an Incoming WebRTC Call](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#accepting-an-incoming-webrtc-call) for information on the newCall and incomingState functions.
 
 ### Enabling Incoming Calls on a WebRTC Client Instance
 
@@ -98,7 +98,7 @@ call.onConnecting = connecting;
 call.onConnected = connected;
 ```
 
-See [Call Control Callbacks](https://www.aculab.com/cloud/webrtc/browser-interface/previous-releases/version-2/application-developer-guide/#call_control_callbacks) for information on these callbacks.
+See [Call Control Callbacks](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#call-control-callbacks) for information on these callbacks.
 
 ### Calling a WebRTC Client Instance from Aculab Cloud
 
@@ -190,7 +190,7 @@ function newCall(obj) {
 }
 ```
 
-See [Call Control Callbacks](https://www.aculab.com/cloud/webrtc/browser-interface/previous-releases/version-2/application-developer-guide/#call_control_callbacks) for information on these callbacks.
+See [Call Control Callbacks](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#call-control-callbacks) for information on these callbacks.
 
 ### Call Control Callbacks
 
