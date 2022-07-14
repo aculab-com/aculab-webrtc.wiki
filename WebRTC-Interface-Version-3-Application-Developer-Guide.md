@@ -91,7 +91,7 @@ To create a WebRTC Client instance, you will need the following information:
 | Information       | Description |
 |---                |---          |
 | Cloud ID          | The Cloud ID for your Aculab Cloud account, for example 1-2-0. |
-| WebRTC Access Key | Your WebRTC Access Key which can be found in the [Aculab Cloud portal](https://cloud.aculab.com/home/webrtcsettings). |
+| WebRTC Access Key | Your WebRTC Access Key which can be found in the [Aculab Cloud Console](https://cloud.aculab.com/home/webrtcsettings). |
 | Client Id         | A text identifier which Aculab Cloud uses to identify a specific WebRTC Client instance. |
 
 All WebRTC Client instances use the AculabCloudClient class. Create a new instance of the class with:
@@ -169,7 +169,7 @@ See [Call Control Callbacks](https://github.com/aculab-com/aculab-webrtc/wiki/We
 
 ### Calling a WebRTC Client Instance from Aculab Cloud
 
-UAS and REST applications can call a WebRTC Client instance by setting the call destination to webrtc:<clientId>.
+UAS and REST applications can call a WebRTC Client instance by setting the call destination to webrtc:\<clientId>.
 
 The [Caller ID](https://www.aculab.com/cloud/guides/outbound-calls/caller-ids#sip) specified is passed to the onIncoming callback.
 
