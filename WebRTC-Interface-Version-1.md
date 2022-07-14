@@ -22,7 +22,7 @@ The WebRTC specification is currently a moving target and, along with the rest o
 
 ## API - AculabCloudCaller
 
-Object that provides access to the WebRTC interface on Aculab Cloud. A page can have more than one AculabCloudCaller at a time.
+An object that provides access to the WebRTC interface on Aculab Cloud. A page can have more than one AculabCloudCaller at a time.
 
 ### Constructor
 
