@@ -63,7 +63,7 @@ where logLevel is between 0 and 6 inclusive. 0 disables logging.
 If you will be accepting incoming WebRTC calls, then set up maxConcurrent, onIncoming and onIncomingState properties. The example code in this guide assumes only 1 call at a time.
 
 ```javascript
-acc.maxConcurrent = <number of concurrent WebRTC calls to handle>;
+acc.maxConcurrent = 1; //number of concurrent WebRTC calls to handle
 acc.onIncoming = newCall;
 acc.onIncomingState = incomingState;
 ```
