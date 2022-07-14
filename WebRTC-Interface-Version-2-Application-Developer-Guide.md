@@ -43,7 +43,7 @@ To register a WebRTC Client instance for use with Aculab Cloud, you will need th
 | Information       | Description |
 |---                |---          |
 | Cloud ID          | The Cloud ID for your Aculab Cloud account, for example 1-2-0. |
-| WebRTC Access Key | Your WebRTC Access Key which can be found in the [Aculab Cloud portal](https://cloud.aculab.com/home/webrtcsettings). |
+| WebRTC Access Key | Your WebRTC Access Key which can be found in the [Aculab Cloud Console](https://cloud.aculab.com/home/webrtcsettings). |
 | Client Id         | A text identifier which Aculab Cloud uses to identify a specific WebRTC Client instance. |
 
 ### Basics of Registering an Instance
