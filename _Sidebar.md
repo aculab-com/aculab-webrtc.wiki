@@ -10,7 +10,7 @@
     <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#constructor">Constructor</a><br>
     <details>
       <summary>
-        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#functions">Functions</a>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#functions">Functions:</a>
       </summary>
       <blockquote>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#issupported">isSupported</a><br>
@@ -19,6 +19,28 @@
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#disconnect">disconnected</a><br>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#attachmediastreamtoelement">attachMediaStreamToElement</a><br>
         <a href="#detachMediaStreamFromElement">detachmediastreamfromelement</a><br>
+      </blockquote>
+    </details>
+    <details>
+      <summary>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#properties">Properties:</a>
+      </summary>
+      <blockquote>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#iceservers">iceServers</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#loglevel">logLevel</a><br>
+      </blockquote>
+    </details>
+    <details>
+      <summary>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#callback-properties">Callback Properties:</a>
+      </summary>
+      <blockquote>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#ondisconnect">onDisconnect</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#onringing">onRinging</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#onmedia">onMedia</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#onconnecting">onConnecting</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#onconnected">onConnected</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#onerror">onError</a><br>
       </blockquote>
     </details>
   </blockquote>
