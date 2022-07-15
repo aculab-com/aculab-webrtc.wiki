@@ -51,12 +51,13 @@
     <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2">WebRTC Interface Version 2</a>
   </summary>
   <blockquote>
+    <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#integrating-webrtc">Integrating WebRTC</a>
     <details>
       <summary>
-        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide">WebRTC Interface Version 2 Application Developer Guide</a>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#api-classes">API Classes</a>
       </summary>
       <blockquote>
-        :smile:
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2#integrating-webrtc">Integrating WebRTC</a><br>
       </blockquote>
     </details>
   </blockquote>
