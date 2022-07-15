@@ -321,7 +321,6 @@ AculabCloudIncomingCall</a>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#how-to-write-webrtc-apps">How to Write WebRTC Apps</a><br>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#integrating-webrtc">Integrating WebRTC</a><br>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#video-calls-between-webrtc-client-instances">Video calls between WebRTC Client instances</a><br>
-        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#basics-of-registering-an-instance">Basics of Registering an Instance</a><br>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#creating-a-webrtc-client-instance">Creating a WebRTC Client Instance</a><br>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#enabling-incoming-calls-on-a-webrtc-client-instance">Enabling Incoming Calls on a WebRTC Client Instance</a><br>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#calling-a-webrtc-client-instance-from-webrtc">Calling a WebRTC Client instance from WebRTC</a><br>
