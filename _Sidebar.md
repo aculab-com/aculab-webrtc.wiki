@@ -18,7 +18,7 @@
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#senddtmf">sendDtmf</a><br>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#disconnect">disconnected</a><br>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#attachmediastreamtoelement">attachMediaStreamToElement</a><br>
-        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#detachMediaStreamFromElement">detachmediastreamfromelement</a><br>
+        <a href="#detachMediaStreamFromElement">detachmediastreamfromelement</a><br>
       </blockquote>
     </details>
   </blockquote>
