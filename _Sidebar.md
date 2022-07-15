@@ -9,14 +9,14 @@
     2. list
        * With some
        * Sub bullets
-  </details><blockquote>
+  </details>
 
   ### Heading
   1. A numbered
   2. list
      * With some
      * Sub bullets
-</details><blockquote>
+</details>
 
 <ol>
 <li> <details><summary>Hello</summary><blockquote>
