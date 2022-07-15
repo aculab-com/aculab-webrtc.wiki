@@ -236,16 +236,16 @@ AculabCloudIncomingCall</a>
       <blockquote>
         <details>
           <summary>
-            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#callback-properties">Callback Properties:</a>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#properties-1">Properties:</a>
           </summary>
           <blockquote>
             <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#constraints">constraints</a><br>
-            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#receiveaudio">receiveAudio</a>
-            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#receivevideo">receiveVideo</a>
-            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#maxbitrateaudio">maxBitrateAudio</a>
-            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#maxbitratevideo">maxBitrateVideo</a>
-            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#codecs">codecs</a>
-            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#codecsaudio">codecs.audio</a>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#receiveaudio">receiveAudio</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#receivevideo">receiveVideo</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#maxbitrateaudio">maxBitrateAudio</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#maxbitratevideo">maxBitrateVideo</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#codecs">codecs</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#codecsaudio">codecs.audio</a><br>
             <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#codecsvideo">codecs.video</a>
           </blockquote>
         </details>
@@ -256,7 +256,28 @@ AculabCloudIncomingCall</a>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcall">AculabCloudCall</a>
       </summary>
       <blockquote>
-        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#issupported">isSupported</a><br>
+        <details>
+          <summary>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#functions-1">Functions:</a>
+          </summary>
+          <blockquote>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#callid">callId</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#mute">mute</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#senddtmf">sendDtmf</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#disconnect">Disconnect</a>
+          </blockquote>
+        </details>
+        <details>
+          <summary>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#callback-properties-1">Callback Properties:</a>
+          </summary>
+          <blockquote>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#ondisconnect">onDisconnect</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#onmedia">onMedia</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#onconnecting">onConnecting</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#onconnected">onConnected</a>
+          </blockquote>
+        </details>
       </blockquote>
     </details>
     <details>
@@ -264,7 +285,14 @@ AculabCloudIncomingCall</a>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudoutgoingcall">AculabCloudOutgoingCall</a>
       </summary>
       <blockquote>
-        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#issupported">isSupported</a><br>
+        <details>
+          <summary>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#callback-properties-2">Callback Properties:</a>
+          </summary>
+          <blockquote>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#onringing">onRinging</a>
+          </blockquote>
+        </details>
       </blockquote>
     </details>
     <details>
@@ -272,7 +300,38 @@ AculabCloudIncomingCall</a>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudincomingcall">AculabCloudIncomingCall</a>
       </summary>
       <blockquote>
-        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#issupported">isSupported</a><br>
+        <details>
+          <summary>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#functions-2">Functions:</a>
+          </summary>
+          <blockquote>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#ringing">ringing</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#answer">answer</a><br>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#reject">reject</a>
+          </blockquote>
+        </details>
+      </blockquote>
+    </details>
+    <br>
+    <details>
+      <summary>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide">WebRTC Interface Version 3 Application Developer Guide</a>
+      </summary>
+      <blockquote>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#how-to-write-webrtc-apps">How to Write WebRTC Apps</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#integrating-webrtc">Integrating WebRTC</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#video-calls-between-webrtc-client-instances">Video calls between WebRTC Client instances</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide#basics-of-registering-an-instance">Basics of Registering an Instance</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#creating-a-webrtc-client-instance">Creating a WebRTC Client Instance</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#enabling-incoming-calls-on-a-webrtc-client-instance">Enabling Incoming Calls on a WebRTC Client Instance</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#calling-a-webrtc-client-instance-from-webrtc">Calling a WebRTC Client instance from WebRTC</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#calling-an-aculab-cloud-service-from-webrtc">Calling an Aculab Cloud Service from WebRTC</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#calling-a-webrtc-client-instance-from-aculab-cloud">Calling a WebRTC Client Instance from Aculab Cloud</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#accepting-an-incoming-webrtc-call">Accepting an Incoming WebRTC Call</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#call-control-callbacks">Call Control Callbacks</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#disconnecting-a-call">Disconnecting a Call</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#call-costs">Call costs</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide#troubleshooting">Troubleshooting</a><br>
       </blockquote>
     </details>
   </blockquote>
