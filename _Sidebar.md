@@ -1,29 +1,57 @@
 ### [Home](https://github.com/aculab-com/aculab-webrtc/wiki)
 
-<ol>
-  <li>
-    <details><summary><a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1">WebRTC Interface Version 1</a></summary><blockquote>
-    [Integrating WebRTC](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#integrating-webrtc)
-    [API - AculabCloudCaller](#api---aculabcloudcaller)
-    [Integrating WebRTC]()
-    [Integrating WebRTC]()
-    [Integrating WebRTC]()
-    [Integrating WebRTC]()
-    [Integrating WebRTC]()
-    [Integrating WebRTC]()
-  </li>
-  <li>
-    <details><summary><a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2">WebRTC Interface Version 2</a></summary><blockquote>
-      <details><summary><a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide">WebRTC Interface Version 2 Application Developer Guide</a></summary><blockquote>
-      :smile:
-      </blockquote></details>
-    </blockquote></details>
-  </li>
-  <li>
-    <details><summary><a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3">WebRTC Interface Version 3</a></summary><blockquote>
-      <details><summary><a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide">WebRTC Interface Version 3 Application Developer Guide</a></summary><blockquote>
+<details>
+  <summary>
+    <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1">WebRTC Interface Version 1</a>
+  </summary>
+  <blockquote>
+    <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#integrating-webrtc">Integrating WebRTC</a><br>
+    <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#api---aculabcloudcaller">API - AculabCloudCaller</a><br>
+    <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#constructor">Constructor</a><br>
+    <details>
+      <summary>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#functions">Functions</a>
+      </summary>
+      <blockquote>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#issupported">isSupported</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#makecall">makeCall</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#senddtmf">sendDtmf</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#disconnect">disconnected</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#attachmediastreamtoelement">attachMediaStreamToElement</a><br>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#detachMediaStreamFromElement">detachmediastreamfromelement</a><br>
+      </blockquote>
+    </details>
+  </blockquote>
+</details>
+
+<details>
+  <summary>
+    <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2">WebRTC Interface Version 2</a>
+  </summary>
+  <blockquote>
+    <details>
+      <summary>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2-Application-Developer-Guide">WebRTC Interface Version 2 Application Developer Guide</a>
+      </summary>
+      <blockquote>
         :smile:
-      </blockquote></details>
-    </blockquote></details>
-  </li>
-</ol>
+      </blockquote>
+    </details>
+  </blockquote>
+</details>
+
+<details>
+  <summary>
+    <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3">WebRTC Interface Version 3</a>
+  </summary>
+  <blockquote>
+    <details>
+      <summary>
+        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide">WebRTC Interface Version 3 Application Developer Guide</a>
+      </summary>
+      <blockquote>
+        :smile:
+      </blockquote>
+    </details>
+  </blockquote>
+</details>
