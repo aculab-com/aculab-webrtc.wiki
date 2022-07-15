@@ -1,6 +1,6 @@
 ### [Home](https://github.com/aculab-com/aculab-webrtc/wiki)
 
-<ol>
+<dl>
 <li> <details><summary><a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1">WebRTC Interface Version 1</a></summary><blockquote>
   <details><summary>World</summary><blockquote>
     :smile:
@@ -19,4 +19,4 @@
   </blockquote></details>
 </blockquote></details>
 </li>
-</ol>
+</dl>
