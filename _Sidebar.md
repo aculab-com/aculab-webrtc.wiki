@@ -1,25 +1,7 @@
-<details>
-  <summary>Home</summary>
-  
-  <details>
-    <summary>WebRTC Interface Version 1</summary>
-  
-    ## Heading
-    1. A numbered
-    2. list
-       * With some
-       * Sub bullets
-  </details>
-
-  ### Heading
-  1. A numbered
-  2. list
-     * With some
-     * Sub bullets
-</details>
+[Home](https://github.com/aculab-com/aculab-webrtc/wiki)
 
 <ol>
-<li> <details><summary><h2>Hello</h2></summary><blockquote>
+<li> <details><summary><h3>Hello</h3></summary><blockquote>
   <details><summary>World</summary><blockquote>
     :smile:
   </blockquote></details>
