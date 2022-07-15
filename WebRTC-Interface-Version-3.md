@@ -221,7 +221,7 @@ These objects provide a means to configure the calls to other WebRTC Client Inst
 
     An array of RTCRtpCodecCapability, such as that returned by **getCodecList("audio")**. The default is an empty array, which results in using the browser defaults.
 
-+ #### codecs.codecs.video
++ #### codecs.video
 
     AculabCloudCallOptions.codecs.**video**
 
