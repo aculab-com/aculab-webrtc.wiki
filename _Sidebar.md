@@ -187,6 +187,7 @@ AculabCloudIncomingCall</a>
     <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3">WebRTC Interface Version 3</a>
   </summary>
   <blockquote>
+    <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide">WebRTC Interface Version 3 Application Developer Guide</a>
     <details>
       <summary>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide">WebRTC Interface Version 3 Application Developer Guide</a>
