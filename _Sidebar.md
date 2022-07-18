@@ -332,15 +332,5 @@ AculabCloudIncomingCall</a>
         <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#onerror">onError</a><br>
       </blockquote>
     </details>
-    <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#callback-properties">
-    <details>
-      <summary>
-        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#callback-properties">Callback Properties:</a>
-      </summary>
-      <blockquote>
-        <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1#ondisconnect">onDisconnect</a>
-      </blockquote>
-    </details>
-    </a>
   </blockquote>
 </details>
