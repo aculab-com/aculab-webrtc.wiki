@@ -24,7 +24,7 @@
             <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#callservice">callService</a><br>
             <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#makeoutgoing">makeOutgoing</a><br>
             <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#enableincoming">enableIncoming</a><br>
-            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#disableincoming target="_blank"">disableIncoming</a>
+            <a href="https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#disableincoming target="_blank">disableIncoming</a>
           </blockquote>
         </details>
         <details>
