@@ -179,23 +179,29 @@ These objects provide a means to configure the calls to other WebRTC Client Inst
 
 ### Properties:
 
++ #### localStream
+
+    AculabCloudCallOptions.**localStream**
+
+	A MediaStream object that is the local media to send to calls. If undefined, a media stream is obtained using getUserMedia() and the specified constraints.
+
 + #### constraints
 
     AculabCloudCallOptions.**constraints**
 
-    A MediaStreamConstraints object. The default is **"{ audio: true, video: false }"**.
+    A MediaStreamConstraints object used to obtain a local stream if required. The default is **"{ audio: true, video: false }"**. This is unused if a localStream has been given.
 
 + #### receiveAudio
 
     AculabCloudCallOptions.**receiveAudio**
 
-    Can be true, false or undefined. When undefined the client will receive audio if the constraints require an audio track and refuse to receive audio otherwise. The default is undefined.
+    Can be true, false or undefined. When undefined the client will receive audio if the local stream has an audio track and refuse to receive audio otherwise. The default is undefined.
 
 + #### receiveVideo
 
     AculabCloudCallOptions.**receiveVideo**
 
-    Can be true, false or undefined. When undefined the client will receive video if the constraints require a video track and refuse to receive video otherwise. The default is undefined.
+    Can be true, false or undefined. When undefined the client will receive video if the local stream has a video track and refuse to receive video otherwise. The default is undefined.
 
 + #### maxBitrateAudio
 
