@@ -67,7 +67,7 @@ The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wi
     |---        |---          |
     | clientId  | The client identifier of the WebRTC client that the call will be connected to. |
     | token     | The token is an authenication token. These are generated using an[ Aculab Cloud web service](https://www.aculab.com/cloud/other-apis/web-services/webrtc-clients?target=service_action_tabs&tab-id=webrtc-generate-token). |
-    | options   | When specified, an [AculabCloudOptions](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcalloptions) object |
+    | options   | When specified, an [AculabCloudCallOptions](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcalloptions) object |
 
     This throws a string exception if:
     - the browser doesn't support calling the cloud
