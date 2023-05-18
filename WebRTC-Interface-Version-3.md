@@ -241,11 +241,17 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### callId
 
-    string AculabCloudCall.**callId()**
+    string AculabCloudCall.**callId**
 
     Gets the call identifier used for the call.
 
     For outgoing calls, this may return undefined until the **onConnecting** callback gets called. It is always available for incoming calls.
+
++ #### callUuid
+
+    string AculabCloudCall.**callId**
+
+    Gets the uuid used for the call.
 
 + #### mute
 
