@@ -3,7 +3,7 @@ WebRTC allows you to embed a phone into any web page. A WebRTC capable browser c
 The interface consists of a single JavaScript class, AculabCloudCaller. This class hides the complexity of the browser's WebRTC APIs and the differences in implementation between the supported browsers. The class also handles the call set-up and tear-down, with the host page being informed of the call progress by means of callbacks.
 
 ## Deprecation Notice
-This version is no longer supported. Applications written using the Version 1.0 interface will need a minor modification to use the latest version, which provides a backwards compatible layer that will continue to support older applications using this interface. 
+Version 1 is no longer supported. Applications should instead use the latest version, which provides a backwards compatible layer that supports this version of the interface. 
 
 # Integrating WebRTC
 
