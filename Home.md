@@ -9,4 +9,4 @@ WebRTC allows you to embed voice and video calling into any web page. The Aculab
 ### Previous Releases:
 
 [Version 2](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2)  
-[Version 1](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1)
+[Version 1](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1-(Deprecated)) Deprecated
