@@ -333,7 +333,7 @@ The base class for call objects. Instances derived from this object are returned
 
     Disconnects the call. This can be called at any time.
 
-+ #### getSipHeaders(name)
++ #### getSipHeaders
 
     Gets SIP Headers with header name `name` from the call. Incoming calls can call this function any time. Outgoing calls will only return valid data if the call is in the connected state.
 
