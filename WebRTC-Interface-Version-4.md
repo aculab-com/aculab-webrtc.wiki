@@ -286,6 +286,10 @@ The base class for call objects. Instances derived from this object are returned
 
     Mutes a specified local media stream in the call.  The stream should be a MediaStream that was obtained from the onLocalMedia callback.
 
+    | Parameter   | Description       |
+    |---          |---                |
+    | mic         | A boolean. If true, then the microphone (sent audio) is muted. If false, then the microphone is unmuted. |
+    | camera      | A boolean. If true, then the camera track (sent video) has every frame filled entirely with black pixels. If false, then the camera track is sent unaltered. |
 
 + #### muteRemoteStream
 
@@ -293,11 +297,20 @@ The base class for call objects. Instances derived from this object are returned
 
     Mutes a specified remote media stream in the call.  The stream should be a MediaStream that was obtained from the onMedia callback.
 
+    | Parameter   | Description       |
+    |---          |---                |
+    | outputAudio | A boolean. If true, then the received audio is muted. If false, then the received audio is unmuted. |
+    | outputVideo | A boolean or undefined. If true, then the received video track has every frame filled entirely with black pixels. If false, then the received video is unaltered. If undefined, the outputAudio value is applied. |
+
 + #### addStream
 
    void AculabCloudCall.**addStream(stream)**
 
    Adds a MediaStream, stream, to the call. Supported on Client calls only.
+
+    | Parameter   | Description       |
+    |---          |---                |
+    | stream | A MediaStream to add to the call. |
 
    This throws a string exception if:
 
@@ -308,6 +321,9 @@ The base class for call objects. Instances derived from this object are returned
 + #### removeStream
 
     Removes a local MediaStream, stream, from the call. It should be a stream that was obtained from the onLocalMedia callback. Supported on Client calls only.
+    | Parameter   | Description       |
+    |---          |---                |
+    | stream | A MediaStream to remove from the call. |
 
     This throws a string exception if:
 
@@ -335,9 +351,15 @@ The base class for call objects. Instances derived from this object are returned
 
 + #### getSipHeaders
 
+    AculabCloudCall.**getSipHeaders(name)**
+
     Gets SIP Headers with header name `name` from the call. Incoming calls can call this function any time. Outgoing calls will only return valid data if the call is in the connected state.
 
     Returns an array of strings containing the values associated with the header name.
+
+    | Parameter   | Description       |
+    |---          |---                |
+    | name | The SIP header to retreive from the call. |
 
 ### Callback Properties:
 
