@@ -181,9 +181,17 @@ These objects provide a means to configure the calls to other WebRTC Client Inst
 
 + #### localStream
 
+    Deprecated.  Use AculabCloudCallOptions.**localStreams** instead.
+
     AculabCloudCallOptions.**localStream**
 
 	A MediaStream object that is the local media to send to calls. If undefined, a media stream is obtained using getUserMedia() and the specified constraints.
+
++ #### localStreams
+
+    AculabCloudCallOptions.**localStreams**
+
+	An array of MediaStream objects that is the local media to send to calls. If undefined, a media stream is obtained using getUserMedia() and the specified constraints.
 
 + #### constraints
 
@@ -214,6 +222,12 @@ These objects provide a means to configure the calls to other WebRTC Client Inst
     AculabCloudCallOptions.**maxBitrateVideo**
 
     The maximum bitrate to use for video. Set to Infinte to have no limit, undefined to use the browser default, or an integer which is in bits per second. The default is undefined.
+
++ #### extraSipHeaders
+
+    AculabCloudCallOptions.**extraSipHeaders**
+
+    An array of extra SIP headers to set on the call.  Each element in the array is a string in the form <header_name>:<value>.  Each header_name must start with "X-".  The extra SIP headers will be sent when this field is set when calling callClient(), callService() and answer().
 
 + #### codecs
 
@@ -266,6 +280,41 @@ The base class for call objects. Instances derived from this object are returned
     | camera      | A boolean or undefined. If true, then the camera track (sent video) has every frame filled entirely with black pixels. If false, then the camera track is sent unaltered. If undefined, the mic value is applied. |
     | outputVideo | A boolean or undefined. If true, then the received video track has every frame filled entirely with black pixels. If false, then the received video is unaltered. If undefined, the outputAudio value is applied. |
 
++ #### muteLocalStream(stream, mic, camera)
+
+    void AculabCloudCall.**muteLocalStream(stream, mic, camera)**
+
+    Mutes a specified local media stream in the call.  The stream should be a MediaStream that was obtained from the onLocalMedia callback.
+
+
++ #### muteRemoteStream(stream, mic, camera)
+
+    void AculabCloudCall.**muteRemoteStream(stream, output_audio, output_mic)**
+
+    Mutes a specified remote media stream in the call.  The stream should be a MediaStream that was obtained from the onMedia callback.
+
++ #### addStream(stream)
+
+   void AculabCloudCall.**addStream(stream)**
+
+   Adds a MediaStream, stream, to the call. Supported on Client calls only.
+
+   This throws a string exception if:
+
+   - this is a call to a service
+   - the stream is already a local stream
+   - the call is not connected
+
++ #### removeStream(stream)
+
+    Removes a local MediaStream, stream, from the call. It should be a stream that was obtained from the onLocalMedia callback. Supported on Client calls only.
+
+    This throws a string exception if:
+
+    - this is a call to a service
+    - the stream is not a local stream
+    - there is currently only one stream active
+
 + #### sendDtmf
 
     void AculabCloudCall.**sendDtmf(dtmfStr)**
@@ -283,6 +332,12 @@ The base class for call objects. Instances derived from this object are returned
     void AculabCloudCall.**disconnect()**
 
     Disconnects the call. This can be called at any time.
+
++ #### getSipHeaders(name)
+
+    Gets SIP Headers with header name `name` from the call. Incoming calls can call this function any time. Outgoing calls will only return valid data if the call is in the connected state.
+
+    Returns an array of strings containing the values associated with the header name.
 
 ### Callback Properties:
 
@@ -326,7 +381,50 @@ The base class for call objects. Instances derived from this object are returned
     | call     | The call object that is reporting the event. |
     | stream   | A MediaStream object suitable connecting to a **\<video>** or **\<audio>** HTMLMediaElement as the **srcObject**. |
 
+
++ #### onMediaRemove
+
+    AculabCloudCall.**onMediaRemove**
+
+    Called when remote media has been removed from a call.
+
+    The object passed to the callback has the following properties:
+
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
+    | stream   | The MediaStream object that has been removed. |
+
++ #### onLocalMedia
+
+    AculabCloudCall.**onLocalMedia**
+
+    Called when local media is available to be played to the user.  Each local MediaStream is cloned by the API library and returned via this callback.
+
+    The object passed to the callback has the following properties:
+
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
+    | stream   | A MediaStream object suitable connecting to a **\<video>** or **\<audio>** HTMLMediaElement as the **srcObject**. |
+
+
++ #### onLocalMediaRemove
+
+    AculabCloudCall.**onLocalMediaRemove**
+
+    Called when local media has been removed from a call.
+
+    The object passed to the callback has the following properties:
+
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
+    | stream   | The MediaStream object that has been removed. |
+
 + #### onConnecting
+
+    This is deprecated in favour of AculabCloudCall.onLocalMedia.
 
     AculabCloudCall.**onConnecting**
 
