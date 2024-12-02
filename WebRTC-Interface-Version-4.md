@@ -293,7 +293,7 @@ The base class for call objects. Instances derived from this object are returned
 
     Mutes a specified remote media stream in the call.  The stream should be a MediaStream that was obtained from the onMedia callback.
 
-+ #### addStream(stream)
++ #### addStream
 
    void AculabCloudCall.**addStream(stream)**
 
@@ -305,7 +305,7 @@ The base class for call objects. Instances derived from this object are returned
    - the stream is already a local stream
    - the call is not connected
 
-+ #### removeStream(stream)
++ #### removeStream
 
     Removes a local MediaStream, stream, from the call. It should be a stream that was obtained from the onLocalMedia callback. Supported on Client calls only.
 
