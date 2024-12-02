@@ -1,441 +1,404 @@
-_aculab-webrtc javascript interface_
-====================================
+The interface consists of several JavaScript classes. These classes hide the complexity of the browser's WebRTC APIs and the differences in implementation between the supported browsers. The classes also handle the call set-up and tear-down, with the host page being informed of the call progress by means of callbacks.
 
-AculabCloudClient
-=================
+The callback properties of each object instance must be either null or a function. When an event occurs, the function will be passed a single object parameter. Information about the event is included as properties of that object. All such properties are detailed below.
 
-Constructor
------------
+# Integrating WebRTC
 
-### AculabCloudClient(cloudId, webRtcAccessKey, clientId, logLevel)
+Implementations of WebRTC are still evolving and each browser has different levels of support for codecs and other WebRTC features. Before deployment, please be sure to try out our WebRTC interface in the environment where you expect to use it.
 
-Creates an AculabCloudClient object. A page can have more than one AculabCloudClient at a time.  
-`cloudId` is the identifier of the Aculab Cloud where services that interact with the user are located.  
-`webRtcAccessKey` is the WebRTC access key of your Aculab Cloud account.  
-`clientId` identifies this client object. It is the value that will be placed in the call_from field in the call details of the application's main channel when making calls to inbound services. It is also the value used when services make outbound calls to WebRTC clients.  
-_Note: `clientId` can only contain alphanumeric and +-.\_ characters._  
-`logLevel` is a numeric value between 0 and 6 inclusive. 0 disables logging and 6 is the most detailed logging.
+You can include the JavaScript library by adding the following line to your HTML header: 
 
-AculabCloudClient object functions
-----------------------------------
+```html
+<script src="https://webrtc.aculabcloud.net/js/3/AculabCloudCaller.js" type="text/javascript"></script>
+```
 
-### static boolean isSupported()
+The version 3 library is backwards compatible with the [version 2](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-2) interface and also includes an implementation of the [version 1](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1) interface.
 
-Returns true if the browser supports the necessary functionality and false if not.
+The [Application Developer Guide](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3-Application-Developer-Guide) describes how to write applications that use the WebRTC Interface.
 
-### static array getCodecList(mediaType)
+# API Classes
+- [AculabCloudClient](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudclient)
+- [AculabCloudCallOptions](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcalloptions)
+- [AculabCloudCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcall)
+- [AculabCloudOutgoingCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudoutgoingcall)
+- [AculabCloudIncomingCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudincomingcall)
 
-`mediaType` is either `"audio"` or `"video"`.  
-Returns an array of RTCRtpCodecCapability objects, if the browser supports the necessary functionality and an empty array if not. The list can be reordered to set a preferred codec and passed in an AculabCloudCallOptions object when placing or answering calls. (Note: removing items from the list is allowed but may cause inter-operability problems.)
+## AculabCloudClient
 
-### AculabCloudOutgoingCall callService(serviceName, options)
+### Constructor
 
-`serviceName` is the name of the Aculab Cloud incoming service that the call will be connected to.
-`options`, when specified, is an AculabCloudCallOptions object.
++ AculabCloudClient.**constructor(cloudId, webRtcAccessKey, clientId, logLevel)**
 
-This initiates a call to the specified Aculab Cloud incoming service. Call progress is reported by callbacks, these should be set on the object returned by this function.
+    Creates an AculabCloudClient object  
+    | Parameter       | Description |
+    |----------       |------------ |
+    | cloudId         | The identifier of the [Aculab Cloud](https://www.aculab.com/cloud/guides/cloud-regions) where services that interact with the user are located (e.g. 1-2-0). |
+    | webRtcAccessKey | The [WebRTC access key](https://cloud.aculab.com/home/webrtcsettings) of your Aculab Cloud account. |
+    | clientId        | identifies this client object. It is the value that will be placed in the call_from field in the call details of the application's main channel when making calls to inbound services. It is also the value used when services make outbound calls to WebRTC clients. This can only contain alphanumeric and +-._ characters. |
+    | logLevel        | A numeric value between 0 and 6 inclusive. 0 disables logging and 6 is the most detailed logging. |
 
-This throws a string exception if:
+    This throws a string exception if any parameter is invalid.
 
-* the browser doesn't support calling the cloud
-* there are too many calls already in progress
-* serviceName contains disallowed characters
+### Functions:
 
-### AculabCloudOutgoingCall makeOutgoing(serviceName)
++ #### isSupported
 
-_Deprecated_ This is an alias for `callService`, which should be used instead.
+    static boolean AculabCloudClient.**isSupported()**
 
-### AculabCloudOutgoingCall callClient(clientId, token, options)
+    Returns true if the browser supports the necessary functionality and false if not.
 
-`clientId` is the client identifier of the WebRTC client that the call will be connected to.  
-`token` is an authenication token. These can be obtained using an Aculab Cloud webservice.  
-`options`, when specified, is an AculabCloudCallOptions object.
++ #### getCodecList
 
-This initiates a call to the specified Aculab Cloud WebRTC client. Call progress is reported by callbacks, these should be set on the object returned by this function.
+    static array AculabCloudClient.**getCodecList(mediaType)**
 
-This throws a string exception if:
+    Returns an array of RTCRtpCodecCapability objects, if the browser supports the necessary functionality and an empty array if not. The list can be reordered to set a preferred codec and passed in an [AculabCloudCallOptions](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcalloptions) object when placing or answering calls. (Note: removing items from the list is allowed but may cause inter-operability problems.)
 
-* the browser doesn't support calling the cloud
-* there are too many calls already in progress
-* clientId contains disallowed characters
-* token is format is invalid
+    | Parameter | Description |
+    |---        |---          |
+    | mediaType | Either "audio" or "video". |
 
-### void enableIncoming(token)
++ #### callClient
 
-`token` is an authenication token. These can be obtained using an Aculab Cloud webservice. The token can be updated by calling this function with the new token.  
-This function initiates registration of this client object as the destination for calls to the specified user. The status of the registration is reported by the onIncomingState callback.
+    AculabCloudOutgoingCall AculabCloudClient.**callClient(clientId, token, options)**
 
-This throws a string exception if the token format is invalid.
+    This initiates a call to the specified WebRTC Client instance. Call progress is reported by callbacks, these should be set on the object returned by this function.
 
-### void disableIncoming()
+    | Parameter | Description |
+    |---        |---          |
+    | clientId  | The client identifier of the WebRTC client that the call will be connected to. |
+    | token     | The token is an authenication token. These are generated using an[ Aculab Cloud web service](https://www.aculab.com/cloud/other-apis/web-services/webrtc-clients?target=service_action_tabs&tab-id=webrtc-generate-token). |
+    | options   | When specified, an [AculabCloudCallOptions](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcalloptions) object |
 
-This function initiates the removal of this client as the destination for call to the specified user. The status of the registration is reported by the onIncomingState callback.
+    This throws a string exception if:
+    - the browser doesn't support calling the cloud
+    - there are too many calls already in progress
+    - clientId contains disallowed characters
+    - token format is invalid
 
-### void setPeerConnectionConfiguration(configuration)
++ #### callService
 
-This function allows the user to set various settings in the PeerConnectionConfiguration object.  It can be useful if an ISP or router is filtering RTP traffic preventing media from being connected. It can be called at any time. Outgoing calls will use the value set when the call is made. Incoming calls will use the value set when the call is answered.
+    AculabCloudOutgoingCall AculabCloudClient.**callService(serviceName)**
 
-The parameter object can have the following properties which are all optional:
+    This initiates a call to the specified Aculab Cloud incoming service. Call progress is reported by callbacks, these should be set on the object returned by this function.
 
-| property | value |
-| --- | --- |
-| `iceServers` | an array of RTCIceServer objects. Incoming calls will use the value set when the call is answered. If the value is null, or the property is missing, an Aculab provided set of iceServers is used. Using an empty array will disable the Aculab provided iceServers. |
-| `iceTransportPolicy` | a string representing the ICE Transport Policy.  Must be one of "all" (all ICE candidates will be considered) or "relay" (only ICE candidates whose IP addresses are being relayed, such as those being passed through a TURN server, will be considered).  If this property is missing, then the default of "all" will be used. |
+    | Parameter   | Description |
+    |---          |---          |
+    | serviceName | The name of the Aculab Cloud incoming service that the call will be connected to. |
 
-In normal operation, iceTransportPolicy should not be set. It can be useful as a diagnostic option to help identify firewall or connectivity issues, but relying on this could result in higher latency.
+    This throws a string exception if:
+    - the browser doesn't support calling the cloud
+    - there are too many calls already in progress
+    - serviceName contains disallowed characters 
 
-AculabCloudClient data properties
----------------------------------
++ #### makeOutgoing
 
-### iceServers
+    AculabCloudOutgoingCall AculabCloudClient.**makeOutgoing(serviceName)**
 
-Must be null or an array of RTCIceServer objects. This value can be changed at any time. Outgoing calls will use the value set when the call is made. Incoming calls will use the value set when the call is answered. If the value is null, an Aculab provided set of iceServers is used. Using an empty array will disable the Aculab provided iceServers.
+    Deprecated. An alias for callService() for backwards compatibility with version 2 API.
 
-This is deprecated in favour of setting the iceServers in setPeerConnectionConfiguration().
++ #### enableIncoming
 
-### maxConcurrent
+    void AculabCloudClient.**enableIncoming(token)**
 
-This is the number of concurrent calls this client is allowed to handle. The default is 1. This value must be 1 or greater. The upper limit is browser dependent.
+    This function initiates registration of this client object as the destination for calls to the clientId specified in the constructor. The status of the registration is reported by the onIncomingState callback.
 
-AculabCloudClient callback properties
--------------------------------------
+    | Parameter   | Description |
+    |---          |---          |
+    | token | The token is an authenication token. These are generated using an[ Aculab Cloud web service](https://www.aculab.com/cloud/other-apis/web-services/webrtc-clients?target=service_action_tabs&tab-id=webrtc-generate-token). The token can be updated by calling this function with the new token. |
 
-Each of these callback properties must be either `null` or a function. The function will be passed a single object parameter. Additional information may be included as properties of that object. All such properties are detailed below.
+   This throws a string exception if the token format is invalid.
 
-### onIncomingState
++ #### disableIncoming
 
-Called when user registration state changes.
+    void AculabCloudClient.**disableIncoming()**
 
-The parameter object will have the following properties:
+    This function initiates the removal of this client as the destination for calls to the clientId specified in the constructor. The status of the registration is reported by the onIncomingState callback.
 
-| property | value |
-| --- | --- |
-| `ready` | A boolean indicating whether this client is waiting for incoming calls. |
-| `cause` | One of the following strings:<dl><dt>'DISCONNECTED'</dt><dd>the connection to the cloud has been lost.</dd><dt>'INVALIDTOKEN'</dt><dd>the token specified is not valid (for example, it has expired)</dd><dt>'FAILED'</dt><dd>the registration was unsuccessful for some other reason</dd><dt>'NORMAL'</dt><dd>the state change was in response to API calls</dd></dl> |
-| `retry` | A boolean indicating whether the client will automatically retry the registration. |
+### Properties:
 
-### onIncoming
++ #### iceServers
 
-Called when an incoming call occurs. If this is null or throws an exception, the incoming call is rejected.
+    AculabCloudClient.**iceServers**
 
-The parameter object will have the following properties:
+    Must be null or an array of RTCIceServer objects. This value can be changed at any time. Outgoing calls will use the value set when the call is made. Incoming calls will use the value set when the call is answered. If the value is null, an Aculab provided set of iceServers is used. Using an empty array will disable the Aculab provided iceServers.
 
-| property | value |
-| --- | --- |
-| `call` | An AculabCloudIncomingCall object. |
-| `from` | The CallerID passed by the remote party. |
-| `type` | The type of the remote party. One of "client", "service" or "other". |
-| `offeringAudio` | The remote party is offering to send audio. |
-| `canReceiveAudio` | The remote party can receive audio. |
-| `offeringVideo` | The remote party is offering to send video. |
-| `canReceiveVideo` | The remote party can receive video. |
++ #### maxConcurrent
 
-Call progress is reported by callbacks, these should be set on the passed call object before returning from the callback function.
+    AculabCloudClient.**maxConcurrent**
 
-AculabCloudCallOptions
-======================
+    This is the number of concurrent calls this client is allowed to handle. The default is 1. This value must be 1 or greater. The upper limit is browser dependent.
 
-This object is used to modify the default behaviour of the client when making or answering calls.
+### Callback Properties:
 
-AculabCloudCallOptions object properties
-----------------------------------------
++ #### onIncomingState
 
-### localStream
+    AculabCloudClient.**onIncomingState**
 
-A MediaStream object that is the local media to send to calls. If localStream and localStreams are undefined, a media stream is obtained using getUserMedia() and the specified constraints.
+    Called when user registration state changes.
 
-The stream will be cloned, and the cloned stream will be returned in the onLocalMedia callback.
+    The object passed to the callback has the following properties:
 
-### localStreams
+    | Parameter   | Description |
+    |---          |---          |
+    | ready       | A boolean indicating whether this client is waiting for incoming calls. |
+    | casue        | The reason for the registration state change. |
+    | retry       | A boolean indicating whether the client will automatically retry the registration. |
 
-An array of MediaStream objects that is the local media to send to calls. If localStream and localStreams are undefined, a media stream is obtained using getUserMedia() and the specified constraints.
+    The property cause will be one of the following strings:
 
-The streams will be cloned, and the cloned streams will be returned in the onLocalMedia callback.
+    | Cause          | Description |
+    |---             |---          |
+    | 'DISCONNECTED' | The connection to the cloud has been lost. |
+    | 'INVALIDTOKEN' | The token specified is not valid (for example, it has expired). |
+    | 'FAILED'       | The registration was unsuccessful for some other reason. |
+    | 'NORMAL'       | The state change was in response to API calls |
 
-### constraints
++ #### onIncoming
 
-A MediaStreamConstraints object. The default is `"{ audio: true, video: false }"`. This is unused if a localStream has been given.
+    AculabCloudClient.**onIncoming**
 
-### receiveAudio
+    Called when an incoming call occurs. If this is null or throws an exception, the incoming call is rejected.
 
-Can be true, false or undefined. When undefined the client will receive audio if the localStream has an audio track and refuse to receive audio otherwise. The default is undefined.
+    The object passed to the callback has the following properties:
 
-### receiveVideo
+    | Property        | Description |
+    |---              |---          |
+    | call            | An [AculabCloudIncomingCall](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudincomingcall) object. |
+    | from            | The CallerID passed by the remote party. |
+    | type            | The type of the remote party. One of "client", "service" or "other". |
+    | offeringAudio   | The remote party is offering to send audio. |
+    | canReceiveAudio | The remote party can receive audio. |
+    | offeringVideo   | The remote party is offering to send video. |
+    | canReceiveVideo | The remote party can receive video. |
 
-Can be true, false or undefined. When undefined the client will receive video if the localStream has a video track and refuse to receive video otherwise. The default is undefined.
+    The progress of the incoming call is reported by callbacks. These should be set on the passed call object before returning from the callback function.
 
-### codecs
+## AculabCloudCallOptions
 
-An object with the following properties:
+These objects provide a means to configure the calls to other WebRTC Client Instances. Objects of this type are usually created using object literal notation as there is no constructor. All properties are optional.
 
-|     |     |
-| --- | --- |
-| `audio` | An array of RTCRtpCodecCapability, such as that returned by AculabCloudClient.getCodecList("audio"). The default is an empty array, which results in using the browser defaults. |
-| `video` | An array of RTCRtpCodecCapability, such as that returned by AculabCloudClient.getCodecList("video"). The default is an empty array, which results in using the browser defaults. |
+### Properties:
 
-### maxBitrateAudio
++ #### localStream
 
-The maximum bitrate to use for audio. Set to Infinte to have no limit, undefined to use the browser default, or an integer which is in bits per second.
+    AculabCloudCallOptions.**localStream**
 
-### maxBitrateVideo
+	A MediaStream object that is the local media to send to calls. If undefined, a media stream is obtained using getUserMedia() and the specified constraints.
 
-The maximum bitrate to use for video. Set to Infinte to have no limit, undefined to use the browser default, or an integer which is in bits per second.
++ #### constraints
 
-### extraSipHeaders
+    AculabCloudCallOptions.**constraints**
 
-An array of extra SIP Headers to set in the call. Each element in the array is a string in the form \<header_name\>:\<value\>. Each header_name must start with "X-". The extra SIP Headers will be sent when this field is set when calling callClient(), callService() and answer().
+    A MediaStreamConstraints object used to obtain a local stream if required. The default is **"{ audio: true, video: false }"**. This is unused if a localStream has been given.
 
-AculabCloudCall
-===============
++ #### receiveAudio
 
-The base class for call objects. Instances derived from this object are returned by callService(), callClient() or passed to the onIncoming callback.
+    AculabCloudCallOptions.**receiveAudio**
 
-AculabCloudCall object functions
---------------------------------
+    Can be true, false or undefined. When undefined the client will receive audio if the local stream has an audio track and refuse to receive audio otherwise. The default is undefined.
 
-### string callId()
++ #### receiveVideo
 
-Gets the callId used for the call. For outgoing calls this may return `undefined` until the onConnecting() callback is being called. For incoming calls it is always available.
+    AculabCloudCallOptions.**receiveVideo**
 
-### string theCallId()
+    Can be true, false or undefined. When undefined the client will receive video if the local stream has a video track and refuse to receive video otherwise. The default is undefined.
 
-Object property. Gets the callId used for the call. For outgoing calls this may return `undefined` until the onConnecting() callback is being called. For incoming calls it is always available.
++ #### maxBitrateAudio
 
-#### string callUuid()
+    AculabCloudCallOptions.**maxBitrateAudio**
 
-Object property. Gets the callUuid used for the call.
+    The maximum bitrate to use for audio. Set to Infinte to have no limit, undefined to use the browser default, or an integer which is in bits per second. The default is undefined.
 
-#### void mute(mic, outputAudio, camera, outputVideo)
++ #### maxBitrateVideo
 
-Mute all media streams in a call.
+    AculabCloudCallOptions.**maxBitrateVideo**
 
-`mic`, `outputAudio`, `camera` and `outputVideo` are boolean. If `mic` is true, then the microphone (sent audio) is muted. If `outputAudio` is true the received audio is muted. If `camera` is true, then the video stream being sent has every frame filled entirely with black pixels. If `outputVideo` is true, then the video stream being received has every frame filled entirely with black pixels. If `camera` or `outputVideo` are undefined, then the value is replaced by `mic` and `outputAudio` respectively.
+    The maximum bitrate to use for video. Set to Infinte to have no limit, undefined to use the browser default, or an integer which is in bits per second. The default is undefined.
 
-### void muteLocalStream(stream, mic, camera)
++ #### codecs
 
-Mutes a specific local media stream in a call.  The stream should be a stream the was obtained from the onLocalMedia callback.
+    AculabCloudCallOptions.**codecs**
 
-`mic` and `camera` are boolean. If `mic` is true, then the microphone (sent audio) is muted. If `camera` is true, then the video stream being sent has every frame filled entirely with black pixels. If `camera` is undefined, then the value is replaced by `mic`.
+    An object
 
-### void muteRemoteStream(stream, output_audio, output_video)
++ #### codecs.audio
 
-Mutes a specific remote media stream in a call.
+    AculabCloudCallOptions.codecs.**audio**
 
-`outputAudio` and `outputVideo` are boolean. If `outputAudio` is true the received audio is muted. If `outputVideo` is true, then the video stream being received has every frame filled entirely with black pixels. If `outputVideo` is undefined, then the value is replaced by `outputAudio`.
+    An array of RTCRtpCodecCapability, such as that returned by **getCodecList("audio")**. The default is an empty array, which results in using the browser defaults.
 
-### addStream(stream)
++ #### codecs.video
 
-`stream` is a MediaStream. Adds a local media stream to the call. Supported on Client calls only.
+    AculabCloudCallOptions.codecs.**video**
 
-This throws a string exception if:
+    An array of RTCRtpCodecCapability, such as that returned by **getCodecList("video")**. The default is an empty array, which results in using the browser defaults.
 
-* this is a call to a service
-* the stream is already a local stream
-* the call is not connected
+## AculabCloudCall
 
-### removeStream(stream)
+The base class for call objects. Instances derived from this object are returned by **callService()** and **callClient()** or passed in calls to the **onIncoming** callback.
 
-`stream` is a MediaStream. Removes a local media stream from the call. It should be a stream that was obtained from the onLocalMedia callback. Supported on Client calls only.
+### Functions:
 
-This throws a string exception if:
++ #### callId
 
-* this is a call to a service
-* the stream is not a local stream
-* there is currently only one stream active
+    string AculabCloudCall.**callId**
 
-### void sendDtmf(dtmf_str)
+    Gets the call identifier used for the call.
 
-`dtmf_str` is a string containing the DTMF digits to be sent. These are 0,1,2,3,4,5,6,7,8,9,*,#,A,B,C and D.
+    For outgoing calls, this may return undefined until the **onConnecting** callback gets called. It is always available for incoming calls.
 
-This throws a string exception if there is an invalid digit in the string. There is no return value.
++ #### callUuid
 
-### void disconnect()
+    string AculabCloudCall.**callId**
 
-Disconnects any existing call. This can be called at any time.
+    Gets the uuid used for the call.
 
-### getSipHeaders(name)
++ #### mute
 
-Gets SIP Headers with header name `name` from the call. Incoming calls can call this function any time. Outgoing calls will only return valid data if the call is in the connected state.
+    void AculabCloudCall.**mute(mic, outputAudio, camera, outputVideo)**
 
-Returns an array of strings containing the values associated with the header name.
+    Mutes audio and video for the call.
 
-AculabCloudCall data properties
----------------------------------
+    | Parameter   | Description       |
+    |---          |---                |
+    | mic         | A boolean. If true, then the microphone (sent audio) is muted. If false, then the microphone is unmuted. |
+    | outputAudio | A boolean. If true, then the received audio is muted. If false, then the received audio is unmuted. |
+    | camera      | A boolean or undefined. If true, then the camera track (sent video) has every frame filled entirely with black pixels. If false, then the camera track is sent unaltered. If undefined, the mic value is applied. |
+    | outputVideo | A boolean or undefined. If true, then the received video track has every frame filled entirely with black pixels. If false, then the received video is unaltered. If undefined, the outputAudio value is applied. |
 
-### callUuid *(get only)*
++ #### sendDtmf
 
-A string representation of a locally assigned version 4 UUID. This is assigned when the call object is created and does not change.
+    void AculabCloudCall.**sendDtmf(dtmfStr)**
 
+    Sends DTMF characters.
 
-AculabCloudCall callback properties
------------------------------------
+    | Parameter | Description |
+    |---        |---          |
+    | dtmfStr   | A string containing the DTMF digits to be sent. Valid characters are 0,1,2,3,4,5,6,7,8,9,*,#,A,B,C and D. |
 
-Each of these callback properties must be either `null` or a function. The function will be passed a single object parameter. Additional information may be included as properties of that object. All such properties are detailed below.
+    This throws a string exception if there is an invalid digit in the string.
 
-### onDisconnect
++ #### disconnect
 
-The call has disconnected.
+    void AculabCloudCall.**disconnect()**
 
-The parameter object will have the following properties:
+    Disconnects the call. This can be called at any time.
 
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
-| `cause` | One of the following strings:<dl><dt>'DEVICE_ERROR'</dt><dd>A microphone or camera has been requested but cannot be detected by the AculabCloudClient, usually because the user refused access or there is no microphone or camera.</dd><dt>'BUSY'</dt><dd>the service called hangup() with the busy cause or the service could not be started (due to limited UAS capacity, for example)</dd><dt>'UNOBTAINABLE'</dt><dd>the specified incoming service name does not exist</dd><dt>'MOVED'</dt><dd>the service attempted to redirect the call</dd><dt>'REJECTED'</dt><dd>the call was rejected either by the incoming service or an intermediary</dd><dt>'NOANSWER'</dt><dd>the call did not connect</dd><dt>'FAILED'</dt><dd>the call was unsuccessful for some other reason</dd><dt>'ERROR'</dt><dd>an internal error occurred.</dd><dt>'NORMAL'</dt><dd>the call has disconnected in the normal way after having connected</dd></dl> |
+### Callback Properties:
 
-### onMedia
++ #### onDisconnect
 
-Called when remote media is available to be rendered to the user.
+    AculabCloudCall.**onDisconnect**
 
-The parameter object will have the following properties:
+    The call has disconnected.
 
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
-| `stream` | A MediaStream object suitable connecting to an `<audio>` or a `<video>` HTMLMediaElement as the `srcObject`. |
+    The object passed to the callback has the following properties:
 
-### onMediaRemove
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
+    | cause    | The reason the call disconnected. |
 
-Called when a remote media stream has been removed from the call.
+    The property **cause** will be one of the following strings:
 
-The parameter object will have the following properties:
+    | Cause          | Description       |
+    |---             |---                |
+    | 'MIC_ERROR'    | No microphone is available, usually because the user refused access or there is no microphone. |
+    | 'BUSY'         | The service called hangup() with the busy cause or the service could not be started (due to limited UAS capacity, for example). |
+    | 'UNOBTAINABLE' | The specified incoming service name does not exist. |
+    | 'MOVED'        | The service attempted to redirect the call. |
+    | 'REJECTED'     | The call was rejected either by the incoming service or an intermediary. |
+    | 'NOANSWER'     | The call did not connect. |
+    | 'FAILED'       | The call was unsuccessful for some other reason. |
+    | 'ERROR'        | An internal error occurred. |
+    | 'NORMAL'       | The call has disconnected in the normal way after having connected. |
 
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
-| `stream` | A MediaStream object that should be removed from an `<audio>` or a `<video>` HTMLMediaElement as the `srcObject`. |
++ #### onMedia
 
-### onLocalMedia
+    AculabCloudCall.**onMedia**
 
-Called once the local media has been obtained and the browser will now start to prepare the sockets needed to transport the call media. The passed stream is the local media.
+    Called when remote media is available to be played to the user.
 
-The parameter object will have the following properties:
+    The object passed to the callback has the following properties:
 
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
-| `stream` | A MediaStream object suitable connecting to an `<audio>` or a `<video>` HTMLMediaElement as the `srcObject`. |
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
+    | stream   | A MediaStream object suitable connecting to a **\<video>** or **\<audio>** HTMLMediaElement as the **srcObject**. |
 
-### onLocalMediaRemove
++ #### onConnecting
 
-Called when a local media stream has been removed from the call.
+    AculabCloudCall.**onConnecting**
 
-The parameter object will have the following properties:
+    Called once the local media stream has been obtained and the connection to the Aculab Cloud has been established. The browser will now start to prepare the sockets needed to transport the call media. The stream passed is the local media stream. This can be used to display the local camera view. The audio track should not be played to prevent echo.
 
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
-| `stream` | A MediaStream object that should be removed from an `<audio>` or a `<video>` HTMLMediaElement as the `srcObject`. |
+    The object passed to the callback has the following properties:
 
-### onConnecting
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
+    | stream   | A MediaStream object suitable connecting to a **\<video>** HTMLMediaElement as the **srcObject**. |
 
-Called once the local media has been obtained and the browser will now start to prepare the sockets needed to transport the call media. The passed stream is the local media.
++ #### onConnected
 
-The parameter object will have the following properties:
+    AculabCloudCall.**onConnected**
 
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
-| `stream` | A MediaStream object suitable connecting to an `<audio>` or a `<video>` HTMLMediaElement as the `srcObject`. |
+    Called when the call has been answered.
 
-This is deprecated in favour of onLocalMedia.
+    The object passed to the callback has the following properties:
 
-### onConnected
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
 
-Called when the call has been answered.
+## AculabCloudOutgoingCall
 
-The parameter object will have the following properties:
+The class extends **AculabCloudCall.** This class represents outgoing calls and is returned by AculabCloudClient.**callService()** and AculabCloudClient.**callClient()**.
 
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
+### Callback Properties:
 
-### onLocalVideoMute
++ #### onRinging
 
-Called when the call's local video track has been muted.
+    AculabCloudOutgoingCall.**onRinging**
 
-The parameter object will have the following properties:
+    Called when incoming service has signalled that the call is ringing.
 
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
-| `stream` | A MediaStream object that is the local media stream. |
-| `track` | A MediaStreamTrack object that is the muted local media track. |
+    The object passed to the callback has the following properties:
 
-### onLocalVideoUnmute
+    | Property | Description       |
+    |---       |---                |
+    | call     | The call object that is reporting the event. |
 
-Called when the call's local video track has been unmuted.
+## AculabCloudIncomingCall
 
-The parameter object will have the following properties:
+The class extends **AculabCloudCall**. This class represents incoming calls and is passed in calls to the AculabCloudClient.**onIncoming()** callback.
 
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
-| `stream` | A MediaStream object that is the local media stream. |
-| `track` | A MediaStreamTrack object that is the unmuted local media track. |
+### Functions:
 
-### onRemoteVideoMute
++ #### ringing
 
-Called when the call's remote video track has been muted.
+    void AculabCloudIncomingCall.**ringing()**
 
-The parameter object will have the following properties:
+    Notify the calling service that the user is being alerted to the incoming call.
 
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
-| `stream` | A MediaStream object that is the remote media stream. |
-| `track` | A MediaStreamTrack object that is the muted remote media track. |
++ #### answer
 
-### onRemoteVideoUnmute
+    void AculabCloudIncomingCall.**answer(options)**
 
-Called when the call's remote video track has been unmuted.
+    Answer the incoming call.
 
-The parameter object will have the following properties:
+    | Parameter | Description       |
+    |---        |---                |
+    | options   | When specified, an [AculabCloudCallOptions](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3#aculabcloudcalloptions) object. |
 
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
-| `stream` | A MediaStream object that is the remote media stream. |
-| `track` | A MediaStreamTrack object that is the unmuted remote media track. |
++ #### reject
 
-AculabCloudOutgoingCall extends AculabCloudCall
-===============================================
+    void AculabCloudIncomingCall.**reject(cause)**
 
-The class for outgoing call objects as returned by callService() and callClient(). No additional functions are defined.
+    Reject the incoming call.
 
-AculabCloudOutgoingCall callback properties
--------------------------------------------
+    | Parameter | Description       |
+    |---        |---                |
+    | cause     | The cause to give for rejecting the call. The value should be a SIP response code between 400 and 699 inclusive. If no cause is given or the specified cause is not a number, the cause 486 (Busy Here) will be used. |
 
-Each of these callback properties must be either `null` or a function. The function will be passed a single object parameter. Additional information may be included as properties of that object. All such properties are detailed below.
-
-### onRinging
-
-The incoming service has signalled that the call is ringing.
-
-The parameter object will have the following properties:
-
-| property | value |
-| --- | --- |
-| `call` | The call object that is reporting the event. |
-
-AculabCloudIncomingCall extends AculabCloudCall
-===============================================
-
-The class for incoming call objects passed to the onIncoming callback. No additional callbacks are defined.
-
-AculabCloudIncomingCall object functions
-----------------------------------------
-
-### void answer(options)
-
-`options`, when specified, is an AculabCloudCallOptions object.
-
-Answer the incoming call.
-
-### void ringing()
-
-Notify the calling service that the user is being alerted to the incoming call.
-
-### void reject(cause)
-
-Reject the incoming call with the `cause` value specified. The value should be a SIP response code between 400 and 699 inclusive. If no cause is given or the specified cause is invalid, the cause 486 (Busy Here) will be used.
+    This throws a string exception if the cause is not in the valid range.
