@@ -280,14 +280,14 @@ The base class for call objects. Instances derived from this object are returned
     | camera      | A boolean or undefined. If true, then the camera track (sent video) has every frame filled entirely with black pixels. If false, then the camera track is sent unaltered. If undefined, the mic value is applied. |
     | outputVideo | A boolean or undefined. If true, then the received video track has every frame filled entirely with black pixels. If false, then the received video is unaltered. If undefined, the outputAudio value is applied. |
 
-+ #### muteLocalStream(stream, mic, camera)
++ #### muteLocalStream
 
     void AculabCloudCall.**muteLocalStream(stream, mic, camera)**
 
     Mutes a specified local media stream in the call.  The stream should be a MediaStream that was obtained from the onLocalMedia callback.
 
 
-+ #### muteRemoteStream(stream, mic, camera)
++ #### muteRemoteStream
 
     void AculabCloudCall.**muteRemoteStream(stream, output_audio, output_mic)**
 
