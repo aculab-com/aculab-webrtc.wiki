@@ -11,6 +11,11 @@ You can include the JavaScript library by adding the following line to your HTML
 ```html
 <script src="https://webrtc.aculabcloud.net/js/4/AculabCloudCaller.js" type="text/javascript"></script>
 ```
+Or, from version 4.0.9, you can include the minified JavaScript library by adding the following line to your HTML header:
+
+```html
+<script src="https://webrtc.aculabcloud.net/js/4/AculabCloudCaller.min.js" type="text/javascript"></script>
+```
 
 The version 4 library is backwards compatible with the [version 3](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-3) interface and also includes an implementation of the [version 1](https://github.com/aculab-com/aculab-webrtc/wiki/WebRTC-Interface-Version-1) interface.
 
